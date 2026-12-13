@@ -13,6 +13,7 @@
       ["#make h2, #make .sub"], ["#make .tile"],
       ["#how h2, #how .sub"], ["#how .step"],
       ["#why h2, #why .sub"], ["#why .why > div"],
+      ["#faq h2, #faq .sub"], ["#faq details"],
       ["#contact .contact"]
     ];
     var els = [];
@@ -114,6 +115,30 @@
         });
       });
     });
+  })();
+
+  /* ---------- floating WhatsApp button: lifted above the controls of a started card video it would cover ---------- */
+  (function wa() {
+    var btn = $(".wa");
+    if (!btn) return;
+    var vids = $$(".player video");
+    var place = function () {
+      var h = btn.offsetHeight, w = btn.offsetWidth;
+      var restBottom = innerHeight - (parseFloat(getComputedStyle(btn).bottom) || 0);
+      var restTop = restBottom - h;
+      var right = innerWidth - (parseFloat(getComputedStyle(btn).right) || 0), left = right - w;
+      var shift = 0;
+      vids.forEach(function (v) {
+        if (!v.controls) return;
+        var r = v.getBoundingClientRect();
+        var barTop = r.bottom - 64; // the native control bar
+        if (r.right > left && r.left < right && barTop < restBottom && r.bottom > restTop) shift = Math.max(shift, restBottom - barTop + 10);
+      });
+      btn.style.transform = shift ? "translateY(" + -shift + "px)" : "";
+    };
+    window.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    vids.forEach(function (v) { v.addEventListener("play", place); });
   })();
 
   /* ---------- watch it build: the page's scroll drives the film ---------- */
@@ -234,7 +259,7 @@
     else if (reduced) setLite("calm");
     else start();
 
-    /* the 960 x 540 film streams first so the film moves in seconds; the whole film then loads behind it */
+    /* the 960 x 540 film streams first so the film can start soon; the whole film then loads behind it */
     function start() {
       if (go) return;
       go = true;
@@ -417,8 +442,8 @@
         if (!v.seeking || stuck) {
           var at = -1;
           if (vmap && vmap.vf.length === m.n) {
-            // film frame -> video frame: original frame i is video frame vf[i], the in-betweens lie evenly up to vf[i+1];
-            // seek to the middle of that video frame
+            // film frame -> video frame from video.json: frame i is video frame vf[i], the frames between lie evenly
+            // up to vf[i+1]; seek to the middle of that video frame
             var i = Math.min(m.n - 1, Math.floor(cur));
             var va = vmap.vf[i], vb = i + 1 < m.n ? vmap.vf[i + 1] : va;
             var want = Math.round(va + (cur - i) * (vb - va));
@@ -440,7 +465,7 @@
       }
       if (cur !== target || (v && v.seeking)) raf = requestAnimationFrame(step);
     }
-    // when the scrolling stops, the glide settles on a real rendered frame, never on an in-between
+    // when the scrolling stops, the glide settles on a whole film frame
     function onScroll() {
       target = targetOf();
       if (!raf) raf = requestAnimationFrame(step);

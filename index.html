@@ -4,10 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AerOS 3D Works · Build-up films and 3D walkthroughs from your drawings</title>
-<meta name="description" content="AerOS 3D Works, Mumbai: realistic build-up films and 3D walkthroughs of PEB and steel buildings, prefab cabins, labour camps, tensile structures, factories and warehouses, made from your drawings or STAAD file. Quote in 12 hours, first film in 10 days.">
-<meta property="og:title" content="AerOS 3D Works · Build-up films from your drawings">
-<meta property="og:description" content="Watch your building go up before it's built. Quote in 12 hours, first film in 10 days.">
-<meta property="og:image" content="media/poster-1.jpg">
+<meta name="description" content="AerOS 3D Works, Mumbai: realistic build-up films and 3D walkthroughs of PEB and steel buildings, prefab cabins, labour camps, tensile structures, factories and warehouses, made from your drawings or STAAD file. Quote within 12 hours.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aeros.site/">
+<meta property="og:site_name" content="AerOS 3D Works">
+<meta property="og:title" content="AerOS 3D Works: 3D build-up films from your drawings">
+<meta property="og:description" content="Mumbai studio. Send us a drawing and get a quote within 12 hours.">
+<meta property="og:image" content="https://aeros.site/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A prefab building, built from its drawings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AerOS 3D Works: 3D build-up films from your drawings">
+<meta name="twitter:description" content="Mumbai studio. Send us a drawing and get a quote within 12 hours.">
+<meta name="twitter:image" content="https://aeros.site/media/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d6cdf'/%3E%3Cpath d='M7 24 16 8l9 16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
   :root { --page:#0e1013; --panel:#1b1e23; --panel2:#24282e; --line:#2f343b; --text:#eef0f3; --muted:#9aa2ad; --blue:#2d6cdf; --blue2:#4d8bff; }
@@ -41,7 +51,7 @@
   section { padding: 64px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 32px; letter-spacing: -.3px; margin-bottom: 10px; }
   .sub { color: var(--muted); margin-bottom: 30px; max-width: 640px; }
-  .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .card video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
   .card .t { padding: 14px 16px 16px; }
@@ -71,6 +81,31 @@
   }
   button.btn { font: inherit; font-weight: 600; color: inherit; cursor: pointer; }
   [hidden] { display: none !important; }
+
+  /* how it works, step 1: what we need */
+  .need { list-style: none; margin: 4px 0 10px; }
+  .need li { position: relative; padding-left: 26px; margin: 7px 0; color: var(--muted); font-size: 14px; }
+  .need li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border-radius: 4px; background: var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.6L12 5.5' fill='none' stroke='%234d8bff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; border: 1px solid var(--line); }
+  .step .enough { display: block; color: var(--text); font-size: 14px; margin-top: 6px; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 10px; max-width: 820px; }
+  .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .faq details[open] { border-color: #3a4049; }
+  .faq summary { list-style: none; cursor: pointer; padding: 16px 20px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--blue2); font-size: 22px; font-weight: 400; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq summary:hover, .faq summary:focus-visible { color: #fff; outline: none; }
+  .faq details:has(summary:focus-visible) { box-shadow: 0 0 0 3px rgba(45,108,223,.28); border-color: var(--blue2); }
+  .faq details p { padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
+
+  /* floating WhatsApp button: every scroll position, every screen */
+  .wa { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--panel2); border: 1px solid var(--line); color: #25d366; box-shadow: 0 8px 24px rgba(0,0,0,.45); transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .wa:hover, .wa:focus-visible { border-color: var(--blue2); box-shadow: 0 0 0 4px rgba(45,108,223,.35), 0 8px 24px rgba(0,0,0,.45); transform: translateY(-2px); outline: none; }
+  .wa svg { width: 28px; height: 28px; }
+  /* phones: smaller (site.js lifts it above a started card's control bar when it would cover it) */
+  @media (max-width: 767px) { .wa { right: 14px; bottom: 14px; width: 50px; height: 50px; } .wa svg { width: 25px; height: 25px; } }
   section[id] { scroll-margin-top: 62px; }
 
   /* scroll reveal: fade and slide up once, as each block comes into view (hidden only when JS runs and motion is welcome) */
@@ -180,7 +215,7 @@
     .film-text .wrap { grid-template-columns: 1.2fr 1fr; padding: 0 24px; }
     .film-right { justify-self: end; align-items: flex-end; }
     .film-block h3 { font-size: 24px; }
-    .film-hint { top: auto; bottom: 16px; transform: none; justify-content: flex-end; padding-right: 16px; }
+    .film-hint { top: auto; bottom: 16px; transform: none; justify-content: flex-end; padding-right: 80px; }
     .film-hint div { font-size: 15px; padding: 10px 18px; }
     header { transition: transform .3s; }
     html[data-film-full] header { transform: translateY(-100%); }
@@ -201,7 +236,7 @@
     <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings or STAAD file. For tenders, client approvals and marketing.</p>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
-      <div class="fact"><b>10 days</b><span>to your first film</span></div>
+      <div class="fact"><b>Fixed</b><span>price and date in every quote</span></div>
       <div class="fact"><b>From your drawings</b><span>DWG, PDF or STAAD</span></div>
     </div>
     <div class="cta"><a class="btn primary" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp us</a><a class="btn" href="#work">See our work</a></div>
@@ -273,8 +308,9 @@
   <p class="sub">Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built.</p>
   <div class="work">
     <div class="card"><div class="player" data-hls="media/work-1/index.m3u8"><video preload="none" playsinline poster="media/poster-1.jpg"></video><button type="button" class="playbtn" aria-label="Play: Prefab building, full build-up film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Prefab building, full build-up film</b><span>Plinth to finished roof, part by part, in real colours</span></div></div>
-    <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-2.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a 3D build in under two minutes</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-2.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a full 3D build</span></div></div>
     <div class="card"><div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-3.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-4/index.m3u8"><video preload="none" playsinline poster="media/poster-4.jpg"></video><button type="button" class="playbtn" aria-label="Play: School, built from the plan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>School, built from the plan</b><span>Classrooms, corridors and roof, finished and lit</span></div></div>
   </div>
 </div></section>
 
@@ -293,9 +329,16 @@
   <h2>How it works</h2>
   <p class="sub">No long briefs. Send what you already have.</p>
   <div class="steps">
-    <div class="step"><b>Send your drawings</b><span>GA drawings, DWG, PDF or the STAAD file, on WhatsApp or email.</span></div>
+    <div class="step"><b>What we need from you</b>
+      <ul class="need">
+        <li>AutoCAD (DWG/DXF) or PDF drawings</li>
+        <li>Your model, if you have one: Revit, Tekla, STAAD.Pro, SketchUp, ArchiCAD, Navisworks or IFC</li>
+        <li>Site photos or a location pin</li>
+        <li>No CAD? A hand sketch with dimensions works too</li>
+      </ul>
+      <span class="enough">One general-arrangement drawing is enough for a quote.</span></div>
     <div class="step"><b>Quote in 12 hours</b><span>A fixed price and a delivery date, so you can plan around your tender.</span></div>
-    <div class="step"><b>Film in 10 days</b><span>Build-up film, walkthrough and stills. Changes in the same round are included.</span></div>
+    <div class="step"><b>Your film</b><span>Build-up film, walkthrough and stills, on the date we agreed. Changes in the same round are included.</span></div>
   </div>
 </div></section>
 
@@ -304,9 +347,21 @@
   <p class="sub">A team of six in Mumbai.</p>
   <div class="why">
     <div><b>Engineering-true</b><span>Built from your structural model, not from a sketch: member sizes and erection order are right.</span></div>
-    <div><b>Fast</b><span>Quote in 12 hours and first film in 10 days, where 4 to 8 weeks is common.</span></div>
+    <div><b>Fixed date</b><span>Every quote comes with a fixed price and a delivery date you can plan your tender around.</span></div>
     <div><b>Walkable 3D too</b><span>The same model becomes a walkthrough your client can explore on a laptop.</span></div>
     <div><b>Real surroundings</b><span>Your actual site, neighbours and hills from photos and maps, so the film feels like the place.</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <p class="sub">The short answers. Ask us anything else on WhatsApp.</p>
+  <div class="faq">
+    <details><summary>Which files do you work from?</summary><p>AutoCAD (DWG/DXF), PDF drawings, Revit, Tekla, STAAD.Pro, SketchUp, ArchiCAD, Navisworks, IFC, or even a hand sketch with dimensions.</p></details>
+    <details><summary>When will we get the film?</summary><p>On the date in your quote. We fix the date with you before we start, around your tender or meeting.</p></details>
+    <details><summary>Can you sign an NDA?</summary><p>Yes. Your drawings stay with us and are never shown without your OK.</p></details>
+    <details><summary>What if the design changes?</summary><p>We update the model and re-render; changes are agreed in the quote.</p></details>
+    <details><summary>Can we use the film for tenders and marketing?</summary><p>Yes, it is yours to use for bids, approvals, sales and social media.</p></details>
   </div>
 </div></section>
 
@@ -318,6 +373,7 @@
 </div></section>
 
 <footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site</div></footer>
+<a class="wa" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>
 <script src="site.js"></script>
 </body>
 </html>
