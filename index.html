@@ -339,6 +339,14 @@
     .card .t { padding: 12px 14px 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .ticker-in, .strip-in, .hero-bg, .hero-cue { animation: none; } }
+
+  /* WhatsApp buttons: WhatsApp green */
+  .btn.wa-btn { background: #1fa855; border-color: #1fa855; color: #fff; box-shadow: 0 8px 28px rgba(37,211,102,.28); }
+  .btn.wa-btn:hover, .btn.wa-btn:focus-visible { background: #25d366; border-color: #25d366; box-shadow: 0 0 0 3px rgba(37,211,102,.35), 0 8px 28px rgba(37,211,102,.3); outline: none; }
+  .btn.wa-btn.big { padding: 15px 24px; }
+  .btn.wa-btn::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .wa { background: #1fa855; border-color: #1fa855; color: #fff; box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+  .wa:hover, .wa:focus-visible { background: #25d366; border-color: #25d366; box-shadow: 0 0 0 4px rgba(37,211,102,.35), 0 8px 24px rgba(0,0,0,.45); }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -353,7 +361,7 @@
     <div class="eyebrow">3D build-up films · Mumbai · Dubai · Bangalore · Chicago</div>
     <h1>Watch your building go up, <em>before it's built.</em></h1>
     <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings. For tenders, client approvals and marketing.</p>
-    <div class="cta"><a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch the films</a></div>
+    <div class="cta"><a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch the films</a></div>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
       <div class="fact"><b>Fixed</b><span>price and date in every quote</span></div>
@@ -474,7 +482,7 @@
 <section id="offer" class="offer-wrap"><div class="wrap">
   <div class="offer">
     <div><div class="eyebrow">For new clients</div><h2>Special price on your first 2 projects.</h2><p>Send one drawing. We reply with a fixed price and a delivery date, so you know exactly what you get before you commit.</p></div>
-    <a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20the%20first-project%20price%20for%20a%20build-up%20film." target="_blank" rel="noopener">Claim it on WhatsApp</a>
+    <a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20the%20first-project%20price%20for%20a%20build-up%20film." target="_blank" rel="noopener">Claim it on WhatsApp</a>
   </div>
 </div></section>
 
@@ -506,7 +514,7 @@
 <section id="contact" style="border-top:none"><div class="wrap">
   <div class="contact">
     <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
-    <div class="cta"><a class="btn primary" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a></div>
+    <div class="cta"><a class="btn wa-btn" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a></div>
   </div>
 </div></section>
 
