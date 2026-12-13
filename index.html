@@ -52,6 +52,7 @@
   h2 { font-size: 32px; letter-spacing: -.3px; margin-bottom: 10px; }
   .sub { color: var(--muted); margin-bottom: 30px; max-width: 640px; }
   .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .work > .card:first-child { grid-column: 1 / -1; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
   .card video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
   .card .t { padding: 14px 16px 16px; }
@@ -310,7 +311,9 @@
     <div class="card"><div class="player" data-hls="media/work-1/index.m3u8"><video preload="none" playsinline poster="media/poster-1.jpg"></video><button type="button" class="playbtn" aria-label="Play: Prefab building, full build-up film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Prefab building, full build-up film</b><span>Plinth to finished roof, part by part, in real colours</span></div></div>
     <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-2.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a full 3D build</span></div></div>
     <div class="card"><div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-3.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
+    <!-- card 4 (school) hidden 13 Dec: the film carries an old AerPrefab watermark; bring back with a clean copy
     <div class="card"><div class="player" data-hls="media/work-4/index.m3u8"><video preload="none" playsinline poster="media/poster-4.jpg"></video><button type="button" class="playbtn" aria-label="Play: School, built from the plan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>School, built from the plan</b><span>Classrooms, corridors and roof, finished and lit</span></div></div>
+    -->
   </div>
 </div></section>
 
