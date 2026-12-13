@@ -18,6 +18,7 @@
 <meta name="twitter:title" content="AerOS 3D Works: 3D build-up films from your drawings">
 <meta name="twitter:description" content="Mumbai studio. Send us a drawing and get a quote within 12 hours.">
 <meta name="twitter:image" content="https://aeros.site/media/og.jpg">
+<link rel="preload" href="media/fonts/sg-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d6cdf'/%3E%3Cpath d='M7 24 16 8l9 16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
   :root { --page:#0e1013; --panel:#1b1e23; --panel2:#24282e; --line:#2f343b; --text:#eef0f3; --muted:#9aa2ad; --blue:#2d6cdf; --blue2:#4d8bff; }
@@ -347,6 +348,16 @@
   .btn.wa-btn::before { content: ""; width: 18px; height: 18px; flex: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z'/%3E%3C/svg%3E") center/contain no-repeat; }
   .wa { background: #1fa855; border-color: #1fa855; color: #fff; box-shadow: 0 8px 24px rgba(37,211,102,.35); }
   .wa:hover, .wa:focus-visible { background: #25d366; border-color: #25d366; box-shadow: 0 0 0 4px rgba(37,211,102,.35), 0 8px 24px rgba(0,0,0,.45); }
+
+  /* headings in their own typeface (Space Grotesk, SIL OFL), labels in JetBrains Mono (SIL OFL); body stays system */
+  @font-face { font-family: "Space Grotesk"; src: url(media/fonts/sg-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Space Grotesk"; src: url(media/fonts/sg-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url(media/fonts/jbm-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  h1, h2, .logo, .contact h2, .offer h2 { font-family: "Space Grotesk", -apple-system, "Segoe UI", sans-serif; font-weight: 700; }
+  .hero-full h1 { letter-spacing: -2px; }
+  h2 { letter-spacing: -1px; }
+  .card .t b, .tile b, .step b, .why b, .fact b, .faq summary { font-family: "Space Grotesk", -apple-system, sans-serif; font-weight: 500; letter-spacing: -.1px; }
+  .eyebrow, .ticker span { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 500; letter-spacing: 1.2px; }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
