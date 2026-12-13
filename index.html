@@ -69,7 +69,124 @@
     .work, .steps { grid-template-columns: 1fr; } .make { grid-template-columns: 1fr 1fr; } .why { grid-template-columns: 1fr; }
     nav a:not(.btn) { display: none; }
   }
+  button.btn { font: inherit; font-weight: 600; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  section[id] { scroll-margin-top: 62px; }
+
+  /* scroll reveal: fade and slide up once, as each block comes into view (hidden only when JS runs and motion is welcome) */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.16,1,.3,1) var(--d,0s), transform .6s cubic-bezier(.16,1,.3,1) var(--d,0s); }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+
+  /* work cards: our own play button on the poster, the film (HLS) is attached on the first play */
+  .player { position: relative; background: #000; }
+  .playbtn { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; border: 1px solid var(--line); background: rgba(36,40,46,.88); color: var(--text); display: grid; place-items: center; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .playbtn:hover, .playbtn:focus-visible { border-color: var(--blue2); box-shadow: 0 0 0 4px rgba(45,108,223,.35); outline: none; transform: scale(1.04); }
+  .playbtn svg { width: 24px; height: 24px; margin-left: 4px; }
+
+  /* watch it build: page scroll drives the film */
+  :root { --hdr: 63px; }
+  section.film { padding: 0; }
+  .film-wrap { position: relative; }
+  .film-stage { position: sticky; top: var(--hdr); height: calc(100vh - var(--hdr)); height: calc(100svh - var(--hdr)); width: 100%; overflow: hidden; background: #0b0d10; }
+  .fv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .7s; }
+  .fv.hi { transition-duration: .3s; }
+  .fv.on { opacity: 1; }
+  .film-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(14,16,19,.92), rgba(14,16,19,.1) 45%, rgba(14,16,19,.5)); opacity: 0; }
+  .film.open .film-shade { opacity: 1; }
+  .film-load { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; background: #181b20; display: grid; place-items: center; text-align: center; padding: 0 24px; }
+  .film.open .film-load { display: none; }
+  .film-load::before { content: ""; position: absolute; inset: 0; background: #262b32; animation: fbreathe 1.8s ease-in-out infinite; }
+  .film-load::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 66%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); animation: fsweep 1.6s ease-in-out infinite; }
+  @keyframes fbreathe { 50% { opacity: .35; } }
+  @keyframes fsweep { from { transform: translateX(-100%); } to { transform: translateX(160%); } }
+  .film-load > div { position: relative; z-index: 1; }
+  .film-load .pct { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .film-load .bar { margin: 16px auto 0; width: 260px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .film-load .bar i { display: block; height: 100%; width: 0; background: var(--blue2); transition: width .3s; }
+  .film-load b { display: block; margin-top: 16px; font-size: 18px; }
+  .film-load span { color: var(--muted); font-size: 14px; }
+  .film-hint { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; justify-content: center; pointer-events: none; transition: opacity .3s; }
+  .film-hint div { display: flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--blue); box-shadow: 0 0 0 5px rgba(45,108,223,.3), 0 10px 40px rgba(0,0,0,.5); font-size: 24px; font-weight: 700; letter-spacing: -.2px; }
+  .film-hint svg { width: 26px; height: 26px; color: var(--blue2); animation: fbounce 1s infinite; }
+  @keyframes fbounce { 0%,100% { transform: translateY(-20%); animation-timing-function: cubic-bezier(.8,0,1,1); } 50% { transform: none; animation-timing-function: cubic-bezier(0,0,.2,1); } }
+  .film-ctl { position: absolute; right: 24px; top: 24px; z-index: 30; display: flex; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(27,30,35,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: 1.4px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .pill:hover, .pill:focus-visible { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(45,108,223,.3); outline: none; }
+  .pill svg { width: 15px; height: 15px; }
+  .film-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; padding-bottom: 48px; }
+  .film-text .wrap { max-width: none; padding: 0 48px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: end; }
+  .film-left { max-width: 620px; }
+  .film-intro { background: rgba(14,16,19,.8); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
+  .film-intro h2 { font-size: 24px; margin: 8px 0 4px; }
+  .film-intro p { color: var(--muted); font-size: 15px; }
+  .film-intro .cta { margin-top: 16px; }
+  .film-block h3 { font-size: 40px; line-height: 1.1; letter-spacing: -.4px; margin: 12px 0 10px; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+  .film-block p { color: rgba(238,240,243,.82); }
+  .film-block .eyebrow { display: flex; align-items: center; gap: 8px; }
+  .film-block .eyebrow::before { content: ""; width: 6px; height: 6px; background: var(--blue2); }
+  .fup { animation: fup .7s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes fup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .film-right { justify-self: end; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; width: 100%; max-width: 240px; }
+  .film-pct { width: 100%; background: rgba(14,16,19,.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  .film-pct div { display: flex; justify-content: space-between; align-items: baseline; }
+  .film-pct span { font: 10px ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+  .film-pct b { font: 600 24px ui-monospace, Menlo, monospace; color: var(--blue2); font-variant-numeric: tabular-nums; }
+  .film-pct .bar { margin-top: 8px; height: 3px; background: rgba(255,255,255,.1); }
+  .film-pct .bar i { display: block; height: 100%; background: var(--blue2); transition: width .15s; }
+  .film-info { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; background: rgba(14,16,19,.78); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  .film-info .wrap { width: 100%; }
+  .film-info h2 { font-size: 40px; line-height: 1.1; margin: 10px 0 12px; }
+  .film-info .facts { margin: 22px 0 22px; }
+  .film-info .more { color: rgba(238,240,243,.8); margin-bottom: 18px; max-width: 620px; }
+  .film-rail { position: absolute; left: 0; right: 0; bottom: 3px; height: 20px; display: flex; align-items: flex-end; z-index: 25; }
+  .film-rail button { position: relative; height: 100%; border: 0; border-left: 1px solid rgba(255,255,255,.22); background: none; cursor: pointer; padding: 0; }
+  .film-rail button:first-child { border-left: 0; }
+  .film-rail button:hover, .film-rail button:focus-visible { background: rgba(255,255,255,.08); outline: none; }
+  .film-rail button i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.2); transition: height .2s, background .2s; }
+  .film-rail button:hover i, .film-rail button[aria-current] i { height: 3px; background: rgba(255,255,255,.4); }
+  .film-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--blue2); pointer-events: none; z-index: 26; }
+  .skiplink { position: absolute; left: -9999px; }
+  .skiplink:focus { position: fixed; left: 16px; top: 80px; z-index: 50; background: var(--text); color: var(--page); padding: 12px 20px; border-radius: 999px; font-weight: 600; }
+  .film-lite { padding: 56px 0; }
+  .film-lite .grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; }
+  .film-lite img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .film-lite h2 { margin: 10px 0 10px; }
+  .film-lite .facts { margin: 18px 0 22px; }
+  .film-lite .note { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  /* phone held upright: the whole 16:9 film up top, the words under it */
+  @media (max-width: 767px) {
+    .fv, .film-load { inset: auto 0 auto 0; top: 8svh; height: auto; aspect-ratio: 16/9; }
+    .film-load .pct { font-size: 44px; } .film-load .bar { width: 180px; } .film-load span { display: none; }
+    .film.open .film-shade, .film-rail { display: none; }
+    .film-hint { top: calc(8svh + 28.125vw); }
+    .film-hint div { font-size: 17px; padding: 12px 22px; }
+    .film-ctl { right: 12px; top: 12px; }
+    .film-text { bottom: auto; top: calc(8svh + 56.25vw + 20px); padding-bottom: 32px; }
+    .film-text .wrap { grid-template-columns: 1fr; padding: 0 22px; }
+    .film-right { justify-self: start; align-items: flex-start; }
+    .film-block h3 { font-size: 26px; }
+    .film-info { align-items: flex-end; padding-bottom: 40px; }
+    .film-info h2 { font-size: 28px; }
+    .film-lite .grid { grid-template-columns: 1fr; }
+  }
+  /* phone held sideways: the film takes the whole screen and the header slides away while the film is on it */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .film-stage { top: 0; height: 100vh; height: 100dvh; }
+    .fv, .film-load { inset: 0; top: 0; height: 100%; aspect-ratio: auto; }
+    .film.open .film-shade { display: block; }
+    .film-text { top: auto; bottom: 0; padding-bottom: 20px; }
+    .film-text .wrap { grid-template-columns: 1.2fr 1fr; padding: 0 24px; }
+    .film-right { justify-self: end; align-items: flex-end; }
+    .film-block h3 { font-size: 24px; }
+    .film-hint { top: auto; bottom: 16px; transform: none; justify-content: flex-end; padding-right: 16px; }
+    .film-hint div { font-size: 15px; padding: 10px 18px; }
+    header { transition: transform .3s; }
+    html[data-film-full] header { transform: translateY(-100%); }
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -92,13 +209,72 @@
   <div class="heroclip"><video src="media/hero.mp4" poster="media/poster-1.jpg" autoplay muted loop playsinline></video></div>
 </div></div>
 
+<section id="build" class="film" aria-label="Watch it build" hidden data-off>
+  <a class="skiplink" href="#work" data-film-skip>Skip the film and go to our work</a>
+  <div class="film-wrap" id="filmWrap">
+    <div class="film-stage" id="filmStage">
+      <video class="fv lo" muted playsinline preload="auto" aria-label="Labour camp: watch it build"></video>
+      <video class="fv hi" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="film-shade"></div>
+      <div class="film-info" hidden>
+        <div class="wrap">
+          <div class="eyebrow">Watch it build</div>
+          <h2>Labour camp for 500 workers</h2>
+          <p class="lead">Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, then walked through room by room.</p>
+          <div class="facts" data-stats></div>
+          <p class="more">Want a film like this for your building? Send us your drawings or STAAD file.</p>
+          <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-again>Watch it build again <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+        </div>
+      </div>
+      <div class="film-load" role="status" aria-live="polite">
+        <div><div class="pct">0%</div><div class="bar"><i></i></div><b>Loading the build film</b><span>You can scroll on and read meanwhile</span></div>
+      </div>
+      <div class="film-text">
+        <div class="wrap">
+          <div class="film-left" aria-live="polite">
+            <div class="film-intro">
+              <div class="eyebrow">Watch it build · scroll</div>
+              <h2>Labour camp for 500 workers</h2>
+              <p data-stat0>Two mirrored G+1 blocks, built part by part.</p>
+              <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-play-intro hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Play the film</button></div>
+            </div>
+            <div class="film-block" hidden><div class="eyebrow"></div><h3></h3><p></p></div>
+          </div>
+          <div class="film-right">
+            <a class="btn primary fup" href="#contact" data-film-quote hidden>Get a quote</a>
+            <div class="film-pct" hidden><div><span>Erection</span><b>0%</b></div><div class="bar"><i></i></div></div>
+          </div>
+        </div>
+      </div>
+      <nav class="film-rail" aria-label="Film chapters" hidden></nav>
+      <div class="film-prog"></div>
+      <div class="film-hint" hidden><div>Scroll to watch it build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"/></svg></div></div>
+      <div class="film-ctl">
+        <button type="button" class="pill" data-play hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play</span></button>
+        <button type="button" class="pill" data-film-skip>Skip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="build-lite" class="film-lite" hidden><div class="wrap grid">
+  <img src="media/scroll/poster.jpg" alt="Labour camp for 500 workers, the finished building" loading="lazy">
+  <div>
+    <div class="eyebrow">Watch it build</div>
+    <h2>Labour camp for 500 workers</h2>
+    <p class="lead">Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order.</p>
+    <div class="facts" data-stats></div>
+    <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-watch><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch it build</button></div>
+    <p class="note" data-net hidden>The build film is a large download, so it only loads when you ask for it.</p>
+  </div>
+</div></section>
+
 <section id="work"><div class="wrap">
   <h2>Our work</h2>
   <p class="sub">Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built.</p>
   <div class="work">
-    <div class="card"><video controls preload="metadata" poster="media/poster-1.jpg" src="media/work-1.mp4"></video><div class="t"><b>Prefab building, full build-up film</b><span>Plinth to finished roof, part by part, in real colours</span></div></div>
-    <div class="card"><video controls preload="metadata" poster="media/poster-2.jpg" src="media/work-2.mp4"></video><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a 3D build in under two minutes</span></div></div>
-    <div class="card"><video controls preload="metadata" poster="media/poster-3.jpg" src="media/work-3.mp4"></video><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-1/index.m3u8"><video preload="none" playsinline poster="media/poster-1.jpg"></video><button type="button" class="playbtn" aria-label="Play: Prefab building, full build-up film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Prefab building, full build-up film</b><span>Plinth to finished roof, part by part, in real colours</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-2.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a 3D build in under two minutes</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-3.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
   </div>
 </div></section>
 
@@ -142,5 +318,6 @@
 </div></section>
 
 <footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site</div></footer>
+<script src="site.js"></script>
 </body>
 </html>
