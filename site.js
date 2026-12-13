@@ -42,6 +42,17 @@
   })();
 
 
+
+  /* ---------- hero film: start it even where autoplay is held back (Low Power Mode, in-app browsers) ---------- */
+  (function hero() {
+    var v = $(".hero-bg"); if (!v) return;
+    v.muted = true;
+    var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    go();
+    ["touchstart", "pointerdown", "scroll"].forEach(function (ev) { window.addEventListener(ev, function once() { if (v.paused) go(); window.removeEventListener(ev, once); }, { passive: true }); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) go(); });
+  })();
+
   /* ---------- drag to build: five stills cross-fade under a slider; plays itself once when first seen ---------- */
   (function stager() {
     var root = $("[data-stager]"); if (!root) return;

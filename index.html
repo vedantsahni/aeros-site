@@ -233,7 +233,7 @@
   .btn.glass { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
   .btn.primary { box-shadow: 0 8px 28px rgba(45,108,223,.35); }
 
-  .hero-full { position: relative; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); display: flex; align-items: flex-end; padding: 0 0 72px; overflow: hidden; }
+  .hero-full { position: relative; min-height: calc(86vh - 62px); min-height: calc(86svh - 62px); display: flex; align-items: center; padding: 72px 0 80px; overflow: hidden; background: radial-gradient(900px 500px at 85% 20%, rgba(45,108,223,.28), transparent 65%), radial-gradient(700px 400px at 0% 100%, rgba(77,139,255,.12), transparent 60%), linear-gradient(rgba(77,139,255,.07) 1px, transparent 1px) 0 0/44px 44px, linear-gradient(90deg, rgba(77,139,255,.07) 1px, transparent 1px) 0 0/44px 44px, var(--page); }
   .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: heroZoom 14s ease-out both; }
   @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
   .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,15,.94) 0%, rgba(10,12,15,.8) 40%, rgba(10,12,15,.1) 72%), linear-gradient(0deg, rgba(14,16,19,1) 0%, rgba(14,16,19,0) 35%); }
@@ -306,10 +306,10 @@
   @media (max-width: 767px) {
     .wrap { padding: 0 18px; }
     section { padding: 48px 0; }
-    .hero-full { display: block; min-height: 0; padding: 0 0 36px; }
+    .hero-full { display: block; min-height: 0; padding: 44px 0 40px; }
     .hero-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4/3; animation: none; transform: none; }
     .hero-shade { inset: 0 0 auto 0; height: calc(75vw + 2px); background: linear-gradient(0deg, var(--page) 0%, rgba(14,16,19,0) 38%); }
-    .hero-in { margin-top: -38px; }
+
     .hero-full .eyebrow { font-size: 11px; letter-spacing: 1.1px; }
     .hero-full h1 { font-size: 36px; letter-spacing: -.8px; margin: 10px 0 12px; }
     .hero-full .lead { font-size: 16px; }
@@ -349,44 +349,24 @@
 </div></header>
 
 <div class="hero hero-full">
-  <video class="hero-bg" src="media/hero.mp4" poster="media/poster-2.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <div class="eyebrow">3D build-up films · Mumbai · Dubai · Bangalore · Chicago</div>
     <h1>Watch your building go up, <em>before it's built.</em></h1>
     <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings. For tenders, client approvals and marketing.</p>
-    <div class="cta"><a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch a film</a></div>
+    <div class="cta"><a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch the films</a></div>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
       <div class="fact"><b>Fixed</b><span>price and date in every quote</span></div>
       <div class="fact"><b>Any drawing</b><span>DWG, PDF, Revit, Tekla, STAAD</span></div>
     </div>
   </div>
-  <a class="hero-cue" href="#stages" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></a>
+  <a class="hero-cue" href="#work" aria-label="Scroll down to the films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></a>
 </div>
 
 <div class="ticker" aria-hidden="true"><div class="ticker-in">
   <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>
   <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>
 </div></div>
-
-<section id="stages"><div class="wrap">
-  <div class="eyebrow">From drawing to building</div>
-  <h2>Drag to build it.</h2>
-  <p class="sub">A site office on a sea jetty, from its floor plan to the finished building, in the order it really goes up on site. This is what your client sees.</p>
-  <div class="stager" data-stager>
-    <div class="stager-view">
-      <img src="media/stages/s0.jpg" alt="The floor plan drawing" class="on">
-      <img src="media/stages/s1.jpg" alt="Base frame set out on the jetty" loading="lazy">
-      <img src="media/stages/s2.jpg" alt="Steel frame going up" loading="lazy">
-      <img src="media/stages/s3.jpg" alt="Roof sheets going on" loading="lazy">
-      <img src="media/stages/s4.jpg" alt="The finished site office on the jetty" loading="lazy">
-      <div class="stager-tag"><span data-stage-name>Drawing</span><b data-stage-pct>0%</b></div>
-    </div>
-    <input type="range" min="0" max="4" step="0.01" value="0" aria-label="Build progress" data-stage-range>
-    <div class="stager-steps"><button type="button" data-go="0">Drawing</button><button type="button" data-go="1">Base</button><button type="button" data-go="2">Steel frame</button><button type="button" data-go="3">Roof</button><button type="button" data-go="4">Finished</button></div>
-  </div>
-</div></section>
 
 <section id="build" class="film" aria-label="Watch it build" hidden data-off>
   <a class="skiplink" href="#work" data-film-skip>Skip the film and go to our work</a>
@@ -449,10 +429,12 @@
 
 <section id="work"><div class="wrap">
   <div class="eyebrow">Our work</div>
-  <h2>A film we have made</h2>
-  <p class="sub">A short preview. Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built. More films on request.</p>
+  <h2>Films we have made</h2>
+  <p class="sub">Short previews. Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built. More films on request.</p>
   <div class="work">
     <div class="card"><div class="player" data-hls="media/work-nagothane/index.m3u8"><video preload="none" playsinline poster="media/poster-nagothane.jpg"></video><button type="button" class="playbtn" aria-label="Play: Tensile sports canopy, build-up preview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Tensile sports canopy, build-up preview</b><span>Part by part from the drawings, then a walk under the canopy and the court at dusk</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-camp.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, build-up preview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, build-up preview</b><span>From the floor plan to two finished blocks, then a walk inside the dorms</span></div></div>
+    <div class="card"><div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-jetty.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office on a jetty, build-up preview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Site office on a jetty, build-up preview</b><span>Frame, walls and roof rise off the plan, then the furnished offices</span></div></div>
     <!-- card 4 (school) hidden 13 Dec: the film carries an old AerPrefab watermark; bring back with a clean copy
     <div class="card"><div class="player" data-hls="media/work-4/index.m3u8"><video preload="none" playsinline poster="media/poster-4.jpg"></video><button type="button" class="playbtn" aria-label="Play: School, built from the plan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>School, built from the plan</b><span>Classrooms, corridors and roof, finished and lit</span></div></div>
     -->
@@ -528,7 +510,7 @@
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></span></div></footer>
+<footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" and "Inspired" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> · Beethoven, "Moonlight" Sonata, Musopen recording, public domain</span></div></footer>
 <a class="wa" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>
 <script src="site.js"></script>
 </body>
