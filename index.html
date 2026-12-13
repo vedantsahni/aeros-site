@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AerOS 3D Works · Build-up films and 3D walkthroughs from your drawings</title>
+<meta name="description" content="AerOS 3D Works, Mumbai: realistic build-up films and 3D walkthroughs of PEB and steel buildings, prefab cabins, labour camps, tensile structures, factories and warehouses, made from your drawings or STAAD file. Quote in 12 hours, first film in 10 days.">
+<meta property="og:title" content="AerOS 3D Works · Build-up films from your drawings">
+<meta property="og:description" content="Watch your building go up before it's built. Quote in 12 hours, first film in 10 days.">
+<meta property="og:image" content="media/poster-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d6cdf'/%3E%3Cpath d='M7 24 16 8l9 16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+  :root { --page:#0e1013; --panel:#1b1e23; --panel2:#24282e; --line:#2f343b; --text:#eef0f3; --muted:#9aa2ad; --blue:#2d6cdf; --blue2:#4d8bff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--page); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  header { position: sticky; top: 0; z-index: 10; background: var(--page); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+  .logo i { width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+  nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); font-weight: 600; transition: background .15s, border-color .15s, box-shadow .15s; }
+  .btn:hover { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(45,108,223,.28); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); }
+  .btn.primary:hover { background: var(--blue2); }
+  .hero { padding: 72px 0 56px; }
+  .hero .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .eyebrow { color: var(--blue2); font-weight: 700; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; }
+  h1 { font-size: 48px; line-height: 1.08; margin: 14px 0 18px; letter-spacing: -.5px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 520px; }
+  .facts { display: flex; gap: 12px; margin: 26px 0 30px; flex-wrap: wrap; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .fact b { display: block; font-size: 20px; }
+  .fact span { color: var(--muted); font-size: 13px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .heroclip { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; }
+  .heroclip video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; letter-spacing: -.3px; margin-bottom: 10px; }
+  .sub { color: var(--muted); margin-bottom: 30px; max-width: 640px; }
+  .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card video { width: 100%; aspect-ratio: 16/9; display: block; background: #000; }
+  .card .t { padding: 14px 16px 16px; }
+  .card .t b { display: block; margin-bottom: 4px; }
+  .card .t span { color: var(--muted); font-size: 14px; }
+  .make { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .tile .ic { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; margin-bottom: 14px; font-size: 18px; }
+  .tile b { display: block; margin-bottom: 6px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--blue); color: var(--blue2); font-weight: 700; margin-bottom: 12px; }
+  .step b { display: block; font-size: 18px; margin-bottom: 6px; }
+  .step span { color: var(--muted); font-size: 14px; }
+  .why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .why div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .why b { display: block; margin-bottom: 4px; }
+  .why span { color: var(--muted); font-size: 14px; }
+  .contact { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin-bottom: 6px; }
+  footer { color: var(--muted); font-size: 13px; padding: 28px 0 40px; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    h1 { font-size: 36px; } .hero .grid { grid-template-columns: 1fr; }
+    .work, .steps { grid-template-columns: 1fr; } .make { grid-template-columns: 1fr 1fr; } .why { grid-template-columns: 1fr; }
+    nav a:not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#"><i>▲</i> AerOS 3D Works</a>
+  <nav><a href="#work">Work</a><a href="#make">What we make</a><a href="#how">How it works</a><a class="btn primary" style="margin-left:22px;padding:9px 16px" href="#contact">Get a quote</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap grid">
+  <div>
+    <div class="eyebrow">3D build-up films · Mumbai</div>
+    <h1>Watch your building go up, before it's built.</h1>
+    <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings or STAAD file. For tenders, client approvals and marketing.</p>
+    <div class="facts">
+      <div class="fact"><b>12 hours</b><span>to your quote</span></div>
+      <div class="fact"><b>10 days</b><span>to your first film</span></div>
+      <div class="fact"><b>From your drawings</b><span>DWG, PDF or STAAD</span></div>
+    </div>
+    <div class="cta"><a class="btn primary" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp us</a><a class="btn" href="#work">See our work</a></div>
+  </div>
+  <div class="heroclip"><video src="media/hero.mp4" poster="media/poster-1.jpg" autoplay muted loop playsinline></video></div>
+</div></div>
+
+<section id="work"><div class="wrap">
+  <h2>Our work</h2>
+  <p class="sub">Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built.</p>
+  <div class="work">
+    <div class="card"><video controls preload="metadata" poster="media/poster-1.jpg" src="media/work-1.mp4"></video><div class="t"><b>Prefab building, full build-up film</b><span>Plinth to finished roof, part by part, in real colours</span></div></div>
+    <div class="card"><video controls preload="metadata" poster="media/poster-2.jpg" src="media/work-2.mp4"></video><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a 3D build in under two minutes</span></div></div>
+    <div class="card"><video controls preload="metadata" poster="media/poster-3.jpg" src="media/work-3.mp4"></video><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
+  </div>
+</div></section>
+
+<section id="make"><div class="wrap">
+  <h2>What we make films of</h2>
+  <p class="sub">Steel, prefab and fabric structures are our home ground: we show them going up in the real erection order.</p>
+  <div class="make">
+    <div class="tile"><div class="ic" style="background:#1f3a6b">▦</div><b>PEB &amp; steel buildings</b><span>Columns, rafters, purlins, bracing and sheeting, piece by piece.</span></div>
+    <div class="tile"><div class="ic" style="background:#2c4a2a">▤</div><b>Prefab cabins &amp; labour camps</b><span>Site offices, dorms, canteens and toilets assembled block by block.</span></div>
+    <div class="tile"><div class="ic" style="background:#4a3a1f">◠</div><b>Tensile structures</b><span>Masts, arches, cables and membrane: sports courts, shades, canopies.</span></div>
+    <div class="tile"><div class="ic" style="background:#3d2a4a">▥</div><b>Factories &amp; warehouses</b><span>Industrial sheds and plants, inside and out, with the site around them.</span></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">No long briefs. Send what you already have.</p>
+  <div class="steps">
+    <div class="step"><b>Send your drawings</b><span>GA drawings, DWG, PDF or the STAAD file, on WhatsApp or email.</span></div>
+    <div class="step"><b>Quote in 12 hours</b><span>A fixed price and a delivery date, so you can plan around your tender.</span></div>
+    <div class="step"><b>Film in 10 days</b><span>Build-up film, walkthrough and stills. Changes in the same round are included.</span></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2>Why AerOS 3D Works</h2>
+  <p class="sub">A team of six in Mumbai.</p>
+  <div class="why">
+    <div><b>Engineering-true</b><span>Built from your structural model, not from a sketch: member sizes and erection order are right.</span></div>
+    <div><b>Fast</b><span>Quote in 12 hours and first film in 10 days, where 4 to 8 weeks is common.</span></div>
+    <div><b>Walkable 3D too</b><span>The same model becomes a walkthrough your client can explore on a laptop.</span></div>
+    <div><b>Real surroundings</b><span>Your actual site, neighbours and hills from photos and maps, so the film feels like the place.</span></div>
+  </div>
+</div></section>
+
+<section id="contact" style="border-top:none"><div class="wrap">
+  <div class="contact">
+    <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
+    <div class="cta"><a class="btn primary" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a><a class="btn" href="mailto:info@aeros.site">info@aeros.site</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site</div></footer>
+</body>
+</html>
