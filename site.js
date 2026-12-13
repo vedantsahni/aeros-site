@@ -8,12 +8,15 @@
   /* ---------- scroll reveal: fade + slide up once, staggered inside each grid ---------- */
   (function reveal() {
     var groups = [
-      [".hero .eyebrow, .hero h1, .hero .lead, .hero .facts, .hero .cta, .heroclip"],
-      ["#work h2, #work .sub"], ["#work .card"],
-      ["#make h2, #make .sub"], ["#make .tile"],
-      ["#how h2, #how .sub"], ["#how .step"],
-      ["#why h2, #why .sub"], ["#why .why > div"],
-      ["#faq h2, #faq .sub"], ["#faq details"],
+      [".hero .eyebrow, .hero h1, .hero .lead, .hero .cta, .hero .facts, .heroclip"],
+      ["#stages .eyebrow, #stages h2, #stages .sub"], ["#stages .stager"],
+      ["#inside .eyebrow, #inside h2, #inside .sub"],
+      ["#offer .offer"],
+      ["#work .eyebrow, #work h2, #work .sub"], ["#work .card"],
+      ["#make .eyebrow, #make h2, #make .sub"], ["#make .tile"],
+      ["#how .eyebrow, #how h2, #how .sub"], ["#how .step"],
+      ["#why .eyebrow, #why h2, #why .sub"], ["#why .why > div"],
+      ["#faq .eyebrow, #faq h2, #faq .sub"], ["#faq details"],
       ["#contact .contact"]
     ];
     var els = [];
@@ -36,6 +39,48 @@
       });
     }, { rootMargin: "0px 0px -60px 0px" });
     els.forEach(function (el) { io.observe(el); });
+  })();
+
+
+  /* ---------- drag to build: five stills cross-fade under a slider; plays itself once when first seen ---------- */
+  (function stager() {
+    var root = $("[data-stager]"); if (!root) return;
+    var imgs = $$(".stager-view img", root), range = $("[data-stage-range]", root);
+    var names = ["Drawing", "Foundation", "Steel frame", "Roof & panels", "Finished"];
+    var nameEl = $("[data-stage-name]", root), pctEl = $("[data-stage-pct]", root), steps = $$("[data-go]", root);
+    var touched = false, anim = 0;
+    imgs.forEach(function (im) { im.loading = "eager"; });
+    function show(v) {
+      v = Math.max(0, Math.min(4, v));
+      imgs.forEach(function (im, i) { im.style.opacity = Math.max(0, 1 - Math.abs(v - i)).toFixed(3); });
+      var k = Math.round(v);
+      nameEl.textContent = names[k];
+      pctEl.textContent = Math.round(v / 4 * 100) + "%";
+      range.value = v; range.style.setProperty("--p", (v / 4 * 100) + "%");
+      steps.forEach(function (b, i) { if (i === k) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    }
+    function tween(to, ms) {
+      cancelAnimationFrame(anim);
+      var from = parseFloat(range.value), t0 = performance.now();
+      (function f(t) {
+        var x = Math.min(1, (t - t0) / ms), e = x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        show(from + (to - from) * e);
+        if (x < 1) anim = requestAnimationFrame(f);
+      })(t0);
+    }
+    imgs.forEach(function (im) { im.classList.remove("on"); });
+    show(0);
+    range.addEventListener("input", function () { touched = true; cancelAnimationFrame(anim); show(parseFloat(range.value)); });
+    steps.forEach(function (b) { b.addEventListener("click", function () { touched = true; tween(+b.getAttribute("data-go"), 700); }); });
+    if (reduced || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting || touched) return;
+        io.disconnect();
+        setTimeout(function () { if (!touched) tween(4, 5200); }, 500);
+      });
+    }, { threshold: 0.55 });
+    io.observe(root);
   })();
 
   /* ---------- work cards: full-quality films over HLS ---------- */

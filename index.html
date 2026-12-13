@@ -32,6 +32,7 @@
   .logo i { width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; font-style: normal; font-size: 15px; }
   nav a { color: var(--muted); margin-left: 22px; font-size: 15px; }
   nav a:hover { color: var(--text); }
+  nav a.btn, nav a.btn:hover { color: #fff; }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line); font-weight: 600; transition: background .15s, border-color .15s, box-shadow .15s; }
   .btn:hover { border-color: var(--blue2); box-shadow: 0 0 0 3px rgba(45,108,223,.28); }
   .btn.primary { background: var(--blue); border-color: var(--blue); }
@@ -221,6 +222,123 @@
     header { transition: transform .3s; }
     html[data-film-full] header { transform: translateY(-100%); }
   }
+
+  /* ===== 13 Dec redesign: full-bleed hero, ticker, drag-to-build, stills strip, photo tiles, offer ===== */
+  body { background: radial-gradient(1200px 600px at 80% -10%, rgba(45,108,223,.10), transparent 60%), var(--page); }
+  header { background: rgba(14,16,19,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.6px; margin: 10px 0 12px; }
+  section > .wrap > .eyebrow, .gallery .eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+  section > .wrap > .eyebrow::before, .gallery .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--blue2); }
+  .btn.big { padding: 15px 24px; font-size: 16px; border-radius: 11px; }
+  .btn.glass { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .btn.primary { box-shadow: 0 8px 28px rgba(45,108,223,.35); }
+
+  .hero-full { position: relative; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); display: flex; align-items: flex-end; padding: 0 0 72px; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); animation: heroZoom 14s ease-out both; }
+  @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,15,.94) 0%, rgba(10,12,15,.8) 40%, rgba(10,12,15,.1) 72%), linear-gradient(0deg, rgba(14,16,19,1) 0%, rgba(14,16,19,0) 35%); }
+  .hero-in { position: relative; z-index: 2; width: 100%; }
+  .hero-full h1 { font-size: 68px; line-height: 1.02; letter-spacing: -1.6px; max-width: 760px; margin: 16px 0 20px; text-shadow: 0 2px 30px rgba(0,0,0,.4); }
+  .hero-full h1 em { font-style: normal; background: linear-gradient(90deg, #7fb0ff, #4d8bff 50%, #9fd0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-full .lead { color: rgba(238,240,243,.85); font-size: 19px; max-width: 560px; }
+  .hero-full .cta { margin-top: 30px; }
+  .hero-full .facts { margin: 34px 0 0; }
+  .hero-full .fact { background: rgba(20,23,28,.55); border-color: rgba(255,255,255,.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hero-cue { position: absolute; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text); border: 1px solid rgba(255,255,255,.25); animation: cue 2s ease-in-out infinite; }
+  .hero-cue svg { width: 20px; height: 20px; }
+  @keyframes cue { 50% { transform: translate(-50%, 6px); } }
+
+  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: #111418; }
+  .ticker-in { display: flex; width: max-content; animation: tick 38s linear infinite; }
+  .ticker span { padding: 16px 28px; color: var(--muted); font-weight: 600; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; gap: 28px; }
+  .ticker span::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); margin-left: 28px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  #stages { border-top: 0; }
+  .stager { margin-top: 8px; }
+  .stager-view { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0b0d10; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .stager-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .stager-view img.on { opacity: 1; }
+  .stager-tag { position: absolute; left: 18px; top: 18px; display: flex; gap: 14px; align-items: baseline; padding: 10px 16px; border-radius: 12px; background: rgba(14,16,19,.75); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .stager-tag span { font-weight: 700; }
+  .stager-tag b { font: 600 18px ui-monospace, Menlo, monospace; color: var(--blue2); font-variant-numeric: tabular-nums; }
+  .stager input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 6px; margin: 22px 0 6px; cursor: pointer; background: linear-gradient(90deg, var(--blue2) var(--p,0%), #2a2f36 var(--p,0%)); }
+  .stager input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--blue); box-shadow: 0 0 0 6px rgba(45,108,223,.25); }
+  .stager input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--blue); box-shadow: 0 0 0 6px rgba(45,108,223,.25); }
+  .stager-steps { display: flex; justify-content: space-between; }
+  .stager-steps button { background: none; border: 0; color: var(--muted); font: 600 13px/1 inherit; font-family: inherit; padding: 8px 4px; cursor: pointer; }
+  .stager-steps button[aria-current] { color: var(--text); }
+  .stager-steps button:hover { color: var(--blue2); }
+
+  .card { transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-3px); border-color: #3a4352; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+
+  .gallery .strip { overflow: hidden; margin-top: 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .strip-in { display: flex; gap: 16px; width: max-content; animation: tick 60s linear infinite; }
+  .strip:hover .strip-in { animation-play-state: paused; }
+  .strip figure { width: 440px; flex: none; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .strip img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; transition: transform .6s; }
+  .strip figure:hover img { transform: scale(1.05); }
+  .strip figcaption { position: absolute; left: 12px; bottom: 12px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(14,16,19,.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  .tile { padding: 0 0 20px; overflow: hidden; transition: transform .25s, border-color .25s; }
+  .tile:hover { transform: translateY(-3px); border-color: #3a4352; }
+  .tile .ico { width: 48px; height: 48px; margin: 20px 18px 14px; border-radius: 12px; display: grid; place-items: center; background: rgba(45,108,223,.14); border: 1px solid #2c4a7d; color: var(--blue2); }
+  .tile .ico svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tile { padding-top: 0; }
+  .tile .pic { aspect-ratio: 4/3; background-size: cover; background-position: center; margin-bottom: 16px; transition: transform .6s; }
+  .tile:hover .pic { transform: scale(1.05); }
+  .tile b, .tile span { padding: 0 18px; }
+
+  .offer-wrap { border-top: 0; padding-top: 0; }
+  .offer { position: relative; overflow: hidden; border-radius: 20px; padding: 44px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; border: 1px solid #2c4a7d; background: linear-gradient(120deg, rgba(45,108,223,.28), rgba(45,108,223,.06) 60%); }
+  .offer::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,16,19,.94) 35%, rgba(14,16,19,.55)); }
+  .offer > * { position: relative; }
+  .offer h2 { margin: 8px 0 8px; }
+  .offer p { color: rgba(238,240,243,.8); max-width: 560px; }
+
+  @media (max-width: 900px) {
+    h2 { font-size: 30px; }
+    .offer { padding: 28px; }
+    .hero-cue { display: none; }
+  }
+  /* ===== phones first: most visitors arrive from WhatsApp ===== */
+  @media (max-width: 767px) {
+    .wrap { padding: 0 18px; }
+    section { padding: 48px 0; }
+    .hero-full { display: block; min-height: 0; padding: 0 0 36px; }
+    .hero-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4/3; animation: none; transform: none; }
+    .hero-shade { inset: 0 0 auto 0; height: calc(75vw + 2px); background: linear-gradient(0deg, var(--page) 0%, rgba(14,16,19,0) 38%); }
+    .hero-in { margin-top: -38px; }
+    .hero-full .eyebrow { font-size: 11px; letter-spacing: 1.1px; }
+    .hero-full h1 { font-size: 36px; letter-spacing: -.8px; margin: 10px 0 12px; }
+    .hero-full .lead { font-size: 16px; }
+    .hero-full .cta { flex-direction: column; margin-top: 22px; }
+    .hero-full .cta .btn { justify-content: center; width: 100%; }
+    .hero-full .facts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 22px; }
+    .hero-full .fact { padding: 10px; }
+    .hero-full .fact b { font-size: 15px; }
+    .hero-full .fact span { font-size: 11px; line-height: 1.35; display: block; }
+    .ticker span { padding: 12px 18px; font-size: 12px; } .ticker span::after { margin-left: 18px; }
+    .stager-tag { left: 10px; top: 10px; padding: 6px 10px; gap: 8px; } .stager-tag span { font-size: 13px; } .stager-tag b { font-size: 14px; }
+    .stager-view { border-radius: 12px; }
+    .stager input[type=range] { margin-top: 18px; }
+    .stager-steps button { font-size: 10.5px; padding: 8px 0; }
+    .gallery .strip { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; padding: 0 18px; }
+    .gallery .strip::-webkit-scrollbar { display: none; }
+    .strip-in { animation: none; gap: 12px; }
+    .strip figure { width: 82vw; scroll-snap-align: center; }
+    .strip figure[aria-hidden] { display: none; }
+    .make { grid-template-columns: 1fr; gap: 12px; }
+    .tile { display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto 1fr; column-gap: 4px; padding: 0; align-items: start; }
+    .tile .ico { grid-row: 1 / 3; margin: 16px 0 16px 16px; width: 44px; height: 44px; }
+    .tile b { padding: 14px 14px 0 0; font-size: 15px; }
+    .tile span { padding: 4px 14px 14px 0; font-size: 13px; }
+    .offer { padding: 24px 20px; } .offer .btn { width: 100%; justify-content: center; }
+    .contact { padding: 24px 20px; } .contact .cta, .contact .btn { width: 100%; justify-content: center; }
+    .card .t { padding: 12px 14px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker-in, .strip-in, .hero-bg, .hero-cue { animation: none; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -230,20 +348,45 @@
   <nav><a href="#work">Work</a><a href="#make">What we make</a><a href="#how">How it works</a><a class="btn primary" style="margin-left:22px;padding:9px 16px" href="#contact">Get a quote</a></nav>
 </div></header>
 
-<div class="hero"><div class="wrap grid">
-  <div>
-    <div class="eyebrow">3D build-up films · Mumbai</div>
-    <h1>Watch your building go up, before it's built.</h1>
-    <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings or STAAD file. For tenders, client approvals and marketing.</p>
+<div class="hero hero-full">
+  <video class="hero-bg" src="media/hero.mp4" poster="media/poster-2.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">3D build-up films · Mumbai · Dubai · Bangalore · Chicago</div>
+    <h1>Watch your building go up, <em>before it's built.</em></h1>
+    <p class="lead">Realistic films and 3D walkthroughs that show your structure being erected part by part, made straight from your drawings. For tenders, client approvals and marketing.</p>
+    <div class="cta"><a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch a film</a></div>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
       <div class="fact"><b>Fixed</b><span>price and date in every quote</span></div>
-      <div class="fact"><b>From your drawings</b><span>DWG, PDF or STAAD</span></div>
+      <div class="fact"><b>Any drawing</b><span>DWG, PDF, Revit, Tekla, STAAD</span></div>
     </div>
-    <div class="cta"><a class="btn primary" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp us</a><a class="btn" href="#work">See our work</a></div>
   </div>
-  <div class="heroclip"><video src="media/hero.mp4" poster="media/poster-2.jpg" autoplay muted loop playsinline></video></div>
+  <a class="hero-cue" href="#stages" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></a>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in">
+  <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>
+  <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>
 </div></div>
+
+<section id="stages"><div class="wrap">
+  <div class="eyebrow">From drawing to building</div>
+  <h2>Drag to build it.</h2>
+  <p class="sub">A site office on a sea jetty, from its floor plan to the finished building, in the order it really goes up on site. This is what your client sees.</p>
+  <div class="stager" data-stager>
+    <div class="stager-view">
+      <img src="media/stages/s0.jpg" alt="The floor plan drawing" class="on">
+      <img src="media/stages/s1.jpg" alt="Base frame set out on the jetty" loading="lazy">
+      <img src="media/stages/s2.jpg" alt="Steel frame going up" loading="lazy">
+      <img src="media/stages/s3.jpg" alt="Roof sheets going on" loading="lazy">
+      <img src="media/stages/s4.jpg" alt="The finished site office on the jetty" loading="lazy">
+      <div class="stager-tag"><span data-stage-name>Drawing</span><b data-stage-pct>0%</b></div>
+    </div>
+    <input type="range" min="0" max="4" step="0.01" value="0" aria-label="Build progress" data-stage-range>
+    <div class="stager-steps"><button type="button" data-go="0">Drawing</button><button type="button" data-go="1">Base</button><button type="button" data-go="2">Steel frame</button><button type="button" data-go="3">Roof</button><button type="button" data-go="4">Finished</button></div>
+  </div>
+</div></section>
 
 <section id="build" class="film" aria-label="Watch it build" hidden data-off>
   <a class="skiplink" href="#work" data-film-skip>Skip the film and go to our work</a>
@@ -305,12 +448,11 @@
 </div></section>
 
 <section id="work"><div class="wrap">
-  <h2>Our work</h2>
-  <p class="sub">Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built.</p>
+  <div class="eyebrow">Our work</div>
+  <h2>A film we have made</h2>
+  <p class="sub">A short preview. Tap play. Every film is built from the client's own engineering drawings, so what you see is what gets built. More films on request.</p>
   <div class="work">
     <div class="card"><div class="player" data-hls="media/work-nagothane/index.m3u8"><video preload="none" playsinline poster="media/poster-nagothane.jpg"></video><button type="button" class="playbtn" aria-label="Play: Tensile sports canopy, build-up preview"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Tensile sports canopy, build-up preview</b><span>Part by part from the drawings, then a walk under the canopy and the court at dusk</span></div></div>
-    <div class="card"><div class="player" data-hls="media/work-2/index.m3u8"><video preload="none" playsinline poster="media/poster-2.jpg"></video><button type="button" class="playbtn" aria-label="Play: Labour camp, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Labour camp, from the drawing</b><span>A floor plan turned into a full 3D build</span></div></div>
-    <div class="card"><div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-3.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office, from the drawing"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>Site office, from the drawing</b><span>Rooms, walls and roof rise straight off the plan</span></div></div>
     <!-- card 4 (school) hidden 13 Dec: the film carries an old AerPrefab watermark; bring back with a clean copy
     <div class="card"><div class="player" data-hls="media/work-4/index.m3u8"><video preload="none" playsinline poster="media/poster-4.jpg"></video><button type="button" class="playbtn" aria-label="Play: School, built from the plan"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><b>School, built from the plan</b><span>Classrooms, corridors and roof, finished and lit</span></div></div>
     -->
@@ -318,18 +460,20 @@
 </div></section>
 
 <section id="make"><div class="wrap">
+  <div class="eyebrow">What we make</div>
   <h2>What we make films of</h2>
   <p class="sub">Steel, prefab and fabric structures are our home ground: we show them going up in the real erection order.</p>
   <div class="make">
-    <div class="tile"><div class="ic" style="background:#1f3a6b">▦</div><b>PEB &amp; steel buildings</b><span>Columns, rafters, purlins, bracing and sheeting, piece by piece.</span></div>
-    <div class="tile"><div class="ic" style="background:#2c4a2a">▤</div><b>Prefab cabins &amp; labour camps</b><span>Site offices, dorms, canteens and toilets assembled block by block.</span></div>
-    <div class="tile"><div class="ic" style="background:#4a3a1f">◠</div><b>Tensile structures</b><span>Masts, arches, cables and membrane: sports courts, shades, canopies.</span></div>
-    <div class="tile"><div class="ic" style="background:#3d2a4a">▥</div><b>Factories &amp; warehouses</b><span>Industrial sheds and plants, inside and out, with the site around them.</span></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M3 9h18M7 21v-8M12 21v-8M17 21v-8"/></svg></div><b>PEB, factories &amp; warehouses</b><span>Columns, rafters, purlins, bracing and sheeting, piece by piece.</span></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM3 10l3-5h12l3 5M8 14h3v3H8zM14 14h3v7"/></svg></div><b>Prefab cabins &amp; labour camps</b><span>Dorms, canteens and toilet blocks assembled block by block.</span></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V9M20 20V9M4 9c4 4 12 4 16 0M4 9l8-5 8 5"/></svg></div><b>Tensile structures</b><span>Masts, arches, cables and membrane: sports courts, shades, canopies.</span></div>
+    <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V5h12v16M15 9h6v12M7 9h4M7 13h4M7 17h4"/></svg></div><b>Site offices &amp; interiors</b><span>Furnished rooms, lit and walked through, ready for client approval.</span></div>
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <h2>How it works</h2>
+  <div class="eyebrow">How it works</div>
+  <h2>Three simple steps</h2>
   <p class="sub">No long briefs. Send what you already have.</p>
   <div class="steps">
     <div class="step"><b>What we need from you</b>
@@ -345,9 +489,17 @@
   </div>
 </div></section>
 
+<section id="offer" class="offer-wrap"><div class="wrap">
+  <div class="offer">
+    <div><div class="eyebrow">For new clients</div><h2>Special price on your first 2 projects.</h2><p>Send one drawing. We reply with a fixed price and a delivery date, so you know exactly what you get before you commit.</p></div>
+    <a class="btn primary big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20the%20first-project%20price%20for%20a%20build-up%20film." target="_blank" rel="noopener">Claim it on WhatsApp</a>
+  </div>
+</div></section>
+
 <section id="why"><div class="wrap">
+  <div class="eyebrow">Why us</div>
   <h2>Why AerOS 3D Works</h2>
-  <p class="sub">A team of six in Mumbai.</p>
+  <p class="sub">A team of six across Mumbai, Dubai, Bangalore and Chicago (USA).</p>
   <div class="why">
     <div><b>Engineering-true</b><span>Built from your structural model, not from a sketch: member sizes and erection order are right.</span></div>
     <div><b>Fixed date</b><span>Every quote comes with a fixed price and a delivery date you can plan your tender around.</span></div>
@@ -357,6 +509,7 @@
 </div></section>
 
 <section id="faq"><div class="wrap">
+  <div class="eyebrow">FAQ</div>
   <h2>Questions</h2>
   <p class="sub">The short answers. Ask us anything else on WhatsApp.</p>
   <div class="faq">
@@ -375,7 +528,7 @@
   </div>
 </div></section>
 
-<footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> · Beethoven, "Moonlight" Sonata, Musopen recording, public domain</span></div></footer>
+<footer><div class="wrap">© 2026 AerOS 3D Works, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></span></div></footer>
 <a class="wa" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>
 <script src="site.js"></script>
 </body>
