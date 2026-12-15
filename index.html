@@ -297,6 +297,14 @@
   .offer > * { position: relative; }
   .offer h2 { margin: 8px 0 8px; }
   .offer p { color: rgba(238,240,243,.8); max-width: 560px; }
+  .offer .price { display: flex; gap: 22px; align-items: flex-end; flex-wrap: wrap; margin: 14px 0 12px; }
+  .offer .price b { display: block; line-height: 1.1; }
+  .offer .price .now b { font-size: 40px; }
+  .offer .price .was b { font-size: 22px; color: var(--muted); text-decoration: line-through; }
+  .offer .price span { color: var(--muted); font-size: 13px; }
+  .offer .incl { margin: 0 0 14px; padding-left: 20px; color: rgba(238,240,243,.9); }
+  .offer .incl li { margin: 4px 0; }
+  .contact .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
     h2 { font-size: 30px; }
@@ -375,8 +383,8 @@
     <div class="cta"><a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch the films</a></div>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
-      <div class="fact"><b>Fixed</b><span>price and date in every quote</span></div>
-      <div class="fact"><b>Any drawing</b><span>DWG, PDF, Revit, Tekla, STAAD</span></div>
+      <div class="fact"><b>5-7 days</b><span>working days to your film</span></div>
+      <div class="fact"><b>7 revisions</b><span>included in every film</span></div>
     </div>
   </div>
   <a class="hero-cue" href="#work" aria-label="Scroll down to the films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></a>
@@ -486,13 +494,16 @@
       </ul>
       <span class="enough">One general-arrangement drawing is enough for a quote.</span></div>
     <div class="step"><b>Quote in 12 hours</b><span>A fixed price and a delivery date, so you can plan around your tender.</span></div>
-    <div class="step"><b>Your film</b><span>Build-up film, walkthrough and stills, on the date we agreed. Changes in the same round are included.</span></div>
+    <div class="step"><b>Your film</b><span>Build-up film, walkthrough and stills in 5-7 working days, on the date we agreed. 7 revisions are included.</span></div>
   </div>
 </div></section>
 
 <section id="offer" class="offer-wrap"><div class="wrap">
   <div class="offer">
-    <div><div class="eyebrow">For new clients</div><h2>Special price on your first 2 projects.</h2><p>Send one drawing. We reply with a fixed price and a delivery date, so you know exactly what you get before you commit.</p></div>
+    <div><div class="eyebrow">For new clients</div><h2>Half price on your first 2 projects.</h2>
+      <div class="price"><div class="now"><b>&#8377;20,000</b><span>per minute of film, first 2 projects</span></div><div class="was"><b>&#8377;40,000</b><span>standard rate per minute</span></div></div>
+      <ul class="incl"><li>Build-up film made from your drawings, in the real erection order</li><li>Ready in 5-7 working days</li><li>7 revisions included</li><li>Yours to use for tenders, approvals and marketing</li></ul>
+      <p>Send one drawing. We reply within 12 hours with a fixed price and a delivery date, so you know exactly what you get before you commit.</p></div>
     <a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20the%20first-project%20price%20for%20a%20build-up%20film." target="_blank" rel="noopener">Claim it on WhatsApp</a>
   </div>
 </div></section>
@@ -504,7 +515,7 @@
     <div><b>Engineering-true</b><span>Built from your structural model, not from a sketch: member sizes and erection order are right.</span></div>
     <div><b>Fixed date</b><span>Every quote comes with a fixed price and a delivery date you can plan your tender around.</span></div>
     <div><b>Walkable 3D too</b><span>The same model becomes a walkthrough your client can explore on a laptop.</span></div>
-    <div><b>Real surroundings</b><span>Your actual site, neighbours and hills from photos and maps, so the film feels like the place.</span></div>
+    <div><b>Fast and patient</b><span>Your film in 5-7 working days, with 7 revisions included, so it matches your drawings before it goes to your client.</span></div>
   </div>
 </div></section>
 
@@ -514,9 +525,10 @@
   <p class="sub">The short answers. Ask us anything else on WhatsApp.</p>
   <div class="faq">
     <details><summary>Which files do you work from?</summary><p>AutoCAD (DWG/DXF), PDF drawings, Revit, Tekla, STAAD.Pro, SketchUp, ArchiCAD, Navisworks, IFC, or even a hand sketch with dimensions.</p></details>
-    <details><summary>When will we get the film?</summary><p>On the date in your quote. We fix the date with you before we start, around your tender or meeting.</p></details>
+    <details><summary>How much does a film cost?</summary><p>Our standard rate is &#8377;40,000 per minute of film. New clients pay &#8377;20,000 per minute on their first two projects. You get a fixed price within 12 hours of sending a drawing.</p></details>
+    <details><summary>When will we get the film?</summary><p>In 5-7 working days, on the date in your quote. We fix the date with you before we start, around your tender or meeting.</p></details>
     <details><summary>Can you sign an NDA?</summary><p>Yes. Your drawings stay with us and are never shown without your OK.</p></details>
-    <details><summary>What if the design changes?</summary><p>We update the model and re-render; changes are agreed in the quote.</p></details>
+    <details><summary>What if the design changes?</summary><p>Every film includes 7 revisions. We update the model and re-render.</p></details>
     <details><summary>Can we use the film for tenders and marketing?</summary><p>Yes, it is yours to use for bids, approvals, sales and social media.</p></details>
   </div>
 </div></section>
@@ -524,7 +536,7 @@
 <section id="contact" style="border-top:none"><div class="wrap">
   <div class="contact">
     <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
-    <div class="cta"><a class="btn wa-btn" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a></div>
+    <div class="cta"><a class="btn wa-btn" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a><a class="btn" href="tel:+919322256021">Call +91 93222 56021</a></div>
   </div>
 </div></section>
 
