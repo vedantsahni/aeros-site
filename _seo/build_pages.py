@@ -24,6 +24,7 @@ FILMS = {
         "title": "Tensile canopy over a basketball court",
         "line": "Masts, arches and membrane in erection order, then the court under the canopy at dusk",
         "tag": "Tensile structure", "ask": "tensile canopy", "client": "Client under NDA",
+        "facts": "PVC membrane, 1050 GSM · PU-finish basketball court · 40 LED high-bay lights",
     },
     "camp": {
         "name": "Prefab labour camp, 3D build-up film and walkthrough",
@@ -31,8 +32,9 @@ FILMS = {
         "hls": "/media/work-2/index.m3u8", "poster": "/media/poster-camp.jpg",
         "dur": "PT40S", "date": "2026-12-13",
         "title": "Labour camp for 500 workers",
-        "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order.",
+        "line": "Two mirrored G+1 blocks with three toilet blocks, going up in the real erection order.",
         "tag": "Prefab · labour camp", "ask": "labour camp", "client": "Client: Tata",
+        "facts": "66.0 × 8.25 m blocks · 44 rooms of 12 berths · 54 toilet cubicles · 32 build stages",
     },
     "rooftop": {
         "name": "Rooftop court canopy, one-shot 3D film",
@@ -42,6 +44,7 @@ FILMS = {
         "title": "Rooftop court canopy, one unbroken shot",
         "line": "From the city skyline down to a rooftop court: an 18.9 m clear span, monsoon rain running off the fabric, then dusk",
         "tag": "Steel + fabric · rooftop canopy", "ask": "rooftop canopy", "client": "Client under NDA",
+        "facts": "18.9 m clear span · 3.6 to 8.1 m clear under the trusses · about 600 m² of fabric roof",
     },
     "jetty": {
         "name": "Prefab site office on a jetty, 3D build-up film",
@@ -51,6 +54,7 @@ FILMS = {
         "title": "Site office on a sea wall",
         "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.",
         "tag": "Steel frame · site office", "ask": "site office", "client": "Client: VSL",
+        "facts": "37.27 × 8.6 m steel shed · 13 rooms and 7 cubicles · 11-seat conference hall · 11 build stages",
     },
 }
 
@@ -61,7 +65,7 @@ SCROLLS = {
              "lead": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, straight from the drawings.",
              "name": "Prefab labour camp, scroll-to-build film", "dur": "PT41S",
              "client": "Client: Tata", "tag": "Prefab · labour camp", "film": "camp",
-             "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order.",
+             "line": "Two mirrored G+1 blocks with three toilet blocks, going up in the real erection order.",
              "facts": "66.0 × 8.25 m blocks · 44 rooms of 12 berths · 54 toilet cubicles · 32 build stages"},
     "office": {"base": "/media/scroll-office", "title": "Site office on a sea wall",
                "intro": "One steel shed, built part by part.",
@@ -341,7 +345,7 @@ def card(key):
     f = FILMS[key]
     return (f'<div class="card"><div class="player" data-hls="{f["hls"]}"><video preload="none" playsinline '
             f'poster="{f["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {html.escape(f["title"])}">'
-            f'{PLAY}</button></div><div class="t"><span class="client">{html.escape(f["client"])}</span><span class="tag">{html.escape(f["tag"])}</span><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span>'
+            f'{PLAY}</button></div><div class="t"><span class="client">{html.escape(f["client"])}</span><span class="tag">{html.escape(f["tag"])}</span><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>'
             f'<a class="like" href="{html.escape(wa_link("Hi AerOS 3D Works, I saw your " + f["ask"] + " film and would like a film like this for my project."))}" target="_blank" rel="noopener">Want a film like this? Send a drawing</a></div></div>')
 
 
@@ -491,10 +495,10 @@ def page(p):
 
 <section id="contact" style="border-top:none"><div class="wrap">
   <div class="contact">
-    <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
+    <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p><p class="who">Your WhatsApp and calls go straight to Vedant, who leads the studio.</p></div>
     <div class="cta"><a class="btn wa-btn" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a class="btn" href="tel:+919322256021">Call {PHONE}</a></div>
   </div>
-  <p class="where">Your WhatsApp and calls go straight to Vedant, who leads the studio. AerOS 3D Works · Worli, Mumbai, India</p>
+  <p class="where">AerOS 3D Works · Worli, Mumbai, India</p>
 </div></section>
 
 <footer><div class="wrap">{footer_nav()}© 2026 AerOS 3D Works, Worli, Mumbai · <a href="/">aeros.site</a></div></footer>

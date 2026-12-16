@@ -116,3 +116,37 @@
   }, { threshold: 0.2 });
   document.querySelectorAll(".hero .cta, .contact .cta, .offer .wa-btn").forEach(function (el) { io.observe(el); });
 })();
+
+/* stills: tap a small picture to see it large; arrows, swipe or a tap on the picture move to the next */
+(function () {
+  var strips = document.querySelectorAll(".stills"); if (!strips.length || !window.HTMLDialogElement) return;
+  var d = document.createElement("dialog"); d.className = "lb"; d.setAttribute("aria-label", "Project stills");
+  d.innerHTML = '<button type="button" class="lb-x" aria-label="Close">\u00d7</button><button type="button" class="lb-p" aria-label="Previous still">\u2039</button><img alt=""><button type="button" class="lb-n" aria-label="Next still">\u203a</button><p class="lb-c"></p>';
+  document.body.appendChild(d);
+  var img = d.querySelector("img"), cap = d.querySelector(".lb-c"), set = [], i = 0, x0 = null;
+  function show(n) {
+    i = (n + set.length) % set.length;
+    var t = set[i].querySelector("img").alt;
+    img.src = set[i].href; img.alt = t; cap.textContent = t + " \u00b7 " + (i + 1) + " of " + set.length;
+  }
+  strips.forEach(function (s) {
+    s.addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      set = Array.prototype.slice.call(s.querySelectorAll("a")); show(set.indexOf(a)); d.showModal();
+    });
+  });
+  d.addEventListener("click", function (e) {
+    var c = e.target.classList;
+    if (e.target === d || c.contains("lb-x") || c.contains("lb-c")) d.close();
+    else if (c.contains("lb-p")) show(i - 1);
+    else if (c.contains("lb-n") || e.target === img) show(i + 1);
+  });
+  d.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1); });
+  d.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { e.preventDefault(); show(i + (dx < 0 ? 1 : -1)); }
+  });
+  d.addEventListener("close", function () { img.removeAttribute("src"); });
+})();
