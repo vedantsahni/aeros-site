@@ -121,32 +121,46 @@
 (function () {
   var strips = document.querySelectorAll(".stills"); if (!strips.length || !window.HTMLDialogElement) return;
   var d = document.createElement("dialog"); d.className = "lb"; d.setAttribute("aria-label", "Project stills");
-  d.innerHTML = '<button type="button" class="lb-x" aria-label="Close">\u00d7</button><button type="button" class="lb-p" aria-label="Previous still">\u2039</button><img alt=""><button type="button" class="lb-n" aria-label="Next still">\u203a</button><p class="lb-c"></p>';
+  d.innerHTML = '<button type="button" class="lb-x" aria-label="Close">\u00d7</button><button type="button" class="lb-p" aria-label="Previous still">\u2039</button><div class="lb-w"><img alt="" width="1600" height="900"></div><button type="button" class="lb-n" aria-label="Next still">\u203a</button><p class="lb-c"></p>';
   document.body.appendChild(d);
-  var img = d.querySelector("img"), cap = d.querySelector(".lb-c"), set = [], i = 0, x0 = null;
+  var img = d.querySelector("img"), wrap = d.querySelector(".lb-w"), cap = d.querySelector(".lb-c"), set = [], i = 0, x0 = null;
+  function pans() { return wrap.scrollWidth > wrap.clientWidth + 4; } // tall phones: the picture is wider than the screen and is dragged sideways
+  function centre() { if (pans()) wrap.scrollLeft = (wrap.scrollWidth - wrap.clientWidth) / 2; }
   function show(n) {
     i = (n + set.length) % set.length;
     var t = set[i].querySelector("img").alt;
     img.src = set[i].href; img.alt = t; cap.textContent = t + " \u00b7 " + (i + 1) + " of " + set.length;
+    centre();
   }
   strips.forEach(function (s) {
+    var row = s.querySelector(".sr");
     s.addEventListener("click", function (e) {
       var a = e.target.closest("a"); if (!a) return;
       e.preventDefault(); e.stopPropagation();
-      set = Array.prototype.slice.call(s.querySelectorAll("a")); show(set.indexOf(a)); d.showModal();
+      set = Array.prototype.slice.call(s.querySelectorAll("a")); d.showModal(); show(set.indexOf(a));
+      document.documentElement.style.overflow = "hidden";
     });
+    // a small arrow on the strip, for people with a mouse: it brings the hidden stills into view
+    var nb = document.createElement("button"); nb.type = "button"; nb.className = "sn"; nb.setAttribute("aria-label", "More stills"); nb.textContent = "\u203a";
+    nb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      row.scrollTo({ left: end ? 0 : row.scrollLeft + row.clientWidth * 0.8, behavior: "smooth" });
+    });
+    row.addEventListener("scroll", function () { nb.textContent = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4 ? "\u2039" : "\u203a"; }, { passive: true });
+    s.appendChild(nb);
   });
   d.addEventListener("click", function (e) {
     var c = e.target.classList;
-    if (e.target === d || c.contains("lb-x") || c.contains("lb-c")) d.close();
+    if (e.target === d || c.contains("lb-x") || c.contains("lb-c") || c.contains("lb-w")) d.close();
     else if (c.contains("lb-p")) show(i - 1);
     else if (c.contains("lb-n") || e.target === img) show(i + 1);
   });
   d.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1); });
-  d.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener("touchstart", function (e) { x0 = pans() ? null : e.touches[0].clientX; }, { passive: true });
   d.addEventListener("touchend", function (e) {
     if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) { e.preventDefault(); show(i + (dx < 0 ? 1 : -1)); }
   });
-  d.addEventListener("close", function () { img.removeAttribute("src"); });
+  d.addEventListener("close", function () { img.removeAttribute("src"); document.documentElement.style.overflow = ""; });
 })();

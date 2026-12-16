@@ -341,11 +341,23 @@ def video_ld(key):
     }
 
 
+# 7 stills per project, shown under the card text; the viewer is in assets/motion.js
+STILL_ALT = {'rooftop': ['Canopy from the side at sunset', 'Under the canopy: steel trusses over the court', 'Canopy between the towers, from above', 'Monsoon rain over the rooftop', 'Rooftop terrace before the canopy', 'City view from the air', 'City at night'], 'camp': ['Finished blocks from the air', 'Walkway between the two blocks', 'Dormitory room with bunk beds', 'Rooms with the roof off', 'Both blocks framed up', 'Floor panels going down on the steel frame', 'Drawing rising into a 3D frame'], 'office': ['Finished office from the sea wall', 'Open office with workstations', 'Conference room', 'Roof sheeting on, from the air', 'Steel frame going up', 'Base and first columns on the sea wall', 'Drawing rising into a 3D frame'], 'canopy': ['Finished court from the air', 'Court and hoop under the canopy', 'Canopy lit at dusk', 'Under the canopy, court level', 'Canopy with store room and screen wall', 'Membrane fixed over the arches', 'Steel arches going up']}
+STILL_TITLE = {'rooftop': 'the rooftop canopy film', 'camp': 'the labour camp film', 'office': 'the site office film', 'canopy': 'the tensile canopy film'}
+STILL_OF = {"canopy": "canopy", "camp": "camp", "rooftop": "rooftop", "jetty": "office", "office": "office"}
+
+
+def stills(key):
+    k = STILL_OF[key]
+    items = "".join(f'<a href="/media/stills/{k}-{i}.jpg" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/media/stills/{k}-{i}-t.jpg" width="160" height="90" alt="{html.escape(a)}"></a>' for i, a in enumerate(STILL_ALT[k], 1))
+    return f'<div class="stills" role="group" aria-label="7 stills from {STILL_TITLE[k]}"><span class="sl">7 stills from this project · tap to enlarge</span><div class="sr">{items}</div></div>'
+
+
 def card(key):
     f = FILMS[key]
     return (f'<div class="card"><div class="player" data-hls="{f["hls"]}"><video preload="none" playsinline '
             f'poster="{f["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {html.escape(f["title"])}">'
-            f'{PLAY}</button></div><div class="t"><span class="client">{html.escape(f["client"])}</span><span class="tag">{html.escape(f["tag"])}</span><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>'
+            f'{PLAY}</button></div><div class="t"><span class="client">{html.escape(f["client"])}</span><span class="tag">{html.escape(f["tag"])}</span><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>{stills(key)}'
             f'<a class="like" href="{html.escape(wa_link("Hi AerOS 3D Works, I saw your " + f["ask"] + " film and would like a film like this for my project."))}" target="_blank" rel="noopener">Want a film like this? Send a drawing</a></div></div>')
 
 
@@ -377,7 +389,7 @@ def pick_card(key):
     return (f'<div class="card pick" data-for="build"><div class="player" data-hls="{v["hls"]}"><video preload="none" playsinline '
             f'poster="{v["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {t}">{PLAY}</button></div>'
             f'<div class="t"><span class="client">{html.escape(f["client"])}</span>'
-            f'<span class="tag">{html.escape(f["tag"])}</span><b>{t}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>'
+            f'<span class="tag">{html.escape(f["tag"])}</span><b>{t}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>{stills(key)}'
             f'<button type="button" class="btn pick-go" data-watch>{PLAY} <span>Watch it build as you scroll</span></button>'
             f'<p class="note" data-net hidden>Your connection looks slow, so the film waits for your tap.</p></div></div>')
 
