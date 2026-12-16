@@ -50,7 +50,7 @@ FILMS = {
         "dur": "PT39S", "date": "2026-12-13",
         "title": "Site office on a sea wall",
         "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.",
-        "tag": "Prefab steel · site office", "ask": "site office", "client": "Client: VSL",
+        "tag": "Steel frame · site office", "ask": "site office", "client": "Client: VSL",
     },
 }
 
@@ -61,13 +61,15 @@ SCROLLS = {
              "lead": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, straight from the drawings.",
              "name": "Prefab labour camp, scroll-to-build film", "dur": "PT41S",
              "client": "Client: Tata", "tag": "Prefab · labour camp", "film": "camp",
-             "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order."},
+             "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order.",
+             "facts": "66.0 × 8.25 m blocks · 44 rooms of 12 berths · 54 toilet cubicles · 32 build stages"},
     "office": {"base": "/media/scroll-office", "title": "Site office on a sea wall",
                "intro": "One steel shed, built part by part.",
                "lead": "Frame, wall panels and roof go up in order, then every room is fitted out: thirteen rooms, seven cubicles and a conference hall.",
                "name": "Prefab site office, scroll-to-build film", "dur": "PT43S",
-               "client": "Client: VSL", "tag": "Prefab steel · site office", "film": "jetty",
-               "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out."},
+               "client": "Client: VSL", "tag": "Steel frame · site office", "film": "jetty",
+               "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.",
+               "facts": "37.27 × 8.6 m steel shed · 13 rooms and 7 cubicles · 11-seat conference hall · 11 build stages"},
 }
 
 INR_OFFER = ("Starter package, first project only: <b>&#8377;20,000 for a 2-minute film + 7 stills</b>. "
@@ -249,7 +251,7 @@ PAGES = [
         "h1": "3D construction animation for contractors in the UAE and the Gulf",
         "lead": "Build-up films of steel, PEB, tensile and prefab structures for contractors in Dubai, Abu Dhabi and across the GCC. Made in Mumbai, delivered online in 5-7 working days.",
         "scroll": "camp", "films": ["canopy", "jetty"],
-        "offer": "Starter package, first project only: <b>AED 800 for a 2-minute film + 7 stills</b>. From your second project: <b>AED 1,600 per minute</b> of film. Send a drawing for a fixed quote within 12 hours.",
+        "offer": "Starter package, first project only: <b>AED 800 for a 2-minute film + 7 stills</b>. The same film at our standard rate of AED 1,600 per minute is AED 3,200. From your second project: <b>AED 1,600 per minute</b> of film. Send a drawing for a fixed quote within 12 hours.",
         "body": """
 <p>We make <b>construction sequence animations</b> for Gulf contractors, steel fabricators and PEB suppliers who need a clear film for a tender, a consultant review or a client presentation.</p>
 <h3>How it works from the UAE</h3>
@@ -303,8 +305,8 @@ PAGES = [
 BY_SLUG = {p["slug"]: p for p in PAGES}
 
 # page heroes: our own blueprint / hologram stills, no watermark (Vedant 17 Dec: "hero without watermarks, just a plain blueprint or a blueprint hologram")
-# a page that shows the camp below opens on the office drawing, and the other way round, so no project appears twice
-BLUEPRINT = {"camp": "/media/blueprint-office.jpg", "office": "/media/blueprint-camp.jpg"}
+# every service page opens on the school drawing as a hologram: that project is shown nowhere else, so nothing appears twice
+BLUEPRINT = {}
 
 def _wa_icon():
     # the WhatsApp icon, taken from the floating button on the home page so the two stay identical
@@ -371,7 +373,7 @@ def pick_card(key):
     return (f'<div class="card pick" data-for="build"><div class="player" data-hls="{v["hls"]}"><video preload="none" playsinline '
             f'poster="{v["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {t}">{PLAY}</button></div>'
             f'<div class="t"><span class="client">{html.escape(f["client"])}</span>'
-            f'<span class="tag">{html.escape(f["tag"])}</span><b>{t}</b><span>{html.escape(f["line"])}</span>'
+            f'<span class="tag">{html.escape(f["tag"])}</span><b>{t}</b><span>{html.escape(f["line"])}</span><span class="pf">{html.escape(f["facts"])}</span>'
             f'<button type="button" class="btn pick-go" data-watch>{PLAY} <span>Watch it build as you scroll</span></button>'
             f'<p class="note" data-net hidden>Your connection looks slow, so the film waits for your tap.</p></div></div>')
 
@@ -454,7 +456,7 @@ def page(p):
 </div></header>
 
 <div class="wrap crumbs"><a href="/">AerOS 3D Works</a> › {html.escape(p["nav"])}</div>
-<div class="hero svc-hero"><img class="svc-bg" src="{BLUEPRINT.get(p.get("scroll"), "/media/hero-blueprint.jpg")}" alt="" aria-hidden="true"><div class="wrap">
+<div class="hero svc-hero"><img class="svc-bg" src="/media/blueprint-school.jpg" alt="" aria-hidden="true"><div class="wrap">
   <div class="eyebrow">{html.escape(p["eyebrow"])}</div>
   <h1>{html.escape(p["h1"])}</h1>
   <p class="lead">{html.escape(p["lead"])}</p>
@@ -492,7 +494,7 @@ def page(p):
     <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
     <div class="cta"><a class="btn wa-btn" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a class="btn" href="tel:+919322256021">Call {PHONE}</a></div>
   </div>
-  <p class="where">AerOS 3D Works · Worli, Mumbai, India</p>
+  <p class="where">Your WhatsApp and calls go straight to Vedant, who leads the studio. AerOS 3D Works · Worli, Mumbai, India</p>
 </div></section>
 
 <footer><div class="wrap">{footer_nav()}© 2026 AerOS 3D Works, Worli, Mumbai · <a href="/">aeros.site</a></div></footer>

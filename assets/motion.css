@@ -168,3 +168,17 @@ section.film[hidden] { display: none !important; }
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
   body:has(.film.open) .mbar { display: none; }
 }
+
+/* second review pass */
+.card .t .pf { display: block; margin-top: 8px; font: 500 11.5px/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .2px; color: rgba(238,240,243,.62); }
+.hero-price { max-width: 660px; }
+.work.four > .card:first-child { grid-column: auto; }
+.work.four { grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .work.four { grid-template-columns: 1fr; } }
+@media (min-width: 761px) { .hero-full .hero-bg { opacity: .9; } .hero-full .hero-shade { background: linear-gradient(90deg, rgba(10,12,15,.95) 0%, rgba(10,12,15,.82) 34%, rgba(10,12,15,.18) 62%, rgba(10,12,15,0) 100%), linear-gradient(0deg, rgba(14,16,19,1) 0%, rgba(14,16,19,0) 30%); } }
+@media (max-width: 767px) {
+  footer nav a { display: inline-flex !important; align-items: center; min-height: 40px; margin: 0 14px 0 0; }
+  .mbar { transition: transform .25s ease; }
+  body.cta-in .mbar { transform: translateY(110%); }
+  .hero-cap { display: none; }
+}

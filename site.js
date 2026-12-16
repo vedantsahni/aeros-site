@@ -58,6 +58,8 @@
     go();
     ["touchstart", "pointerdown", "scroll"].forEach(function (ev) { window.addEventListener(ev, function once() { if (v.paused) go(); window.removeEventListener(ev, once); }, { passive: true }); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) go(); });
+    // rest the loop while the hero is off screen
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); }); }, { threshold: 0.05 }).observe(v);
   })();
 
   /* ---------- drag to build: five stills cross-fade under a slider; plays itself once when first seen ---------- */

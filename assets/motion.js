@@ -105,3 +105,14 @@
   m.addEventListener("click", function (e) { if (e.target.closest("a")) m.open = false; });
   document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
 })();
+
+/* phone bar: step aside while the page's own WhatsApp / Call buttons are on screen, so nothing is covered or doubled */
+(function () {
+  var bar = document.querySelector(".mbar"); if (!bar || !("IntersectionObserver" in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+    document.body.classList.toggle("cta-in", seen.size > 0);
+  }, { threshold: 0.2 });
+  document.querySelectorAll(".hero .cta, .contact .cta, .offer .wa-btn").forEach(function (el) { io.observe(el); });
+})();
