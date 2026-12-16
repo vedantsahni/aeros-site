@@ -71,7 +71,7 @@ SCROLLS = {
 }
 
 INR_OFFER = ("Our standard rate is <b>&#8377;40,000 per minute</b> of film. "
-             "On your first two projects you pay our new client rate of <b>&#8377;20,000 per minute</b>.")
+             "On your first project, take our starter package: <b>a 2-minute film and 7 stills for &#8377;20,000</b>.")
 
 PAGES = [
     {
@@ -243,12 +243,12 @@ PAGES = [
         "slug": "3d-construction-animation-uae",
         "nav": "3D construction animation for UAE and Gulf",
         "title": "3D Construction Animation for UAE & Gulf | AerOS 3D Works",
-        "desc": "3D build-up films and construction sequence animations for steel, PEB and prefab projects in Dubai, Abu Dhabi and the Gulf. New client rate AED 800 per minute.",
+        "desc": "3D build-up films and construction sequence animations for steel, PEB and prefab projects in Dubai, Abu Dhabi and the Gulf. Starter package AED 800.",
         "eyebrow": "UAE and the Gulf",
         "h1": "3D construction animation for contractors in the UAE and the Gulf",
         "lead": "Build-up films of steel, PEB, tensile and prefab structures for contractors in Dubai, Abu Dhabi and across the GCC. Made in Mumbai, delivered online in 5-7 working days.",
         "scroll": "camp", "films": ["canopy", "jetty"],
-        "offer": "New clients pay <b>AED 800 per minute</b> of film on their first two projects. Send a drawing for a fixed quote within 12 hours.",
+        "offer": "On your first project, take our starter package: <b>a 2-minute film and 7 stills for AED 800</b>. Send a drawing for a fixed quote within 12 hours.",
         "body": """
 <p>We make <b>construction sequence animations</b> for Gulf contractors, steel fabricators and PEB suppliers who need a clear film for a tender, a consultant review or a client presentation.</p>
 <h3>How it works from the UAE</h3>
@@ -269,7 +269,7 @@ PAGES = [
         "slug": "3d-construction-animation-cost",
         "nav": "3D construction animation cost",
         "title": "3D Construction Animation Cost per Minute, India | AerOS",
-        "desc": "What a 3D construction animation costs: Rs 40,000 per minute standard, Rs 20,000 per minute on a new client's first two projects. Fixed quote in 12 hours.",
+        "desc": "What a 3D construction animation costs: Rs 40,000 per minute standard, starter package Rs 20,000 for a 2-minute film and 7 stills on your first project. Fixed quote in 12 hours.",
         "eyebrow": "Pricing",
         "h1": "What does a 3D construction animation cost?",
         "lead": "We price by the minute of finished film, and every quote is fixed before we start.",
@@ -292,7 +292,7 @@ PAGES = [
 """,
         "faq": [
             ("How do I get an exact price?", "Send one general-arrangement drawing on WhatsApp. You get a fixed price and a delivery date within 12 hours."),
-            ("Who gets the new client rate?", "Every new client, on their first two projects."),
+            ("Who gets the starter package?", "Every new client, on their first project: a 2-minute film and 7 stills for &#8377;20,000."),
         ],
         "related": ["peb-construction-animation", "3d-construction-animation-mumbai", "prefab-labour-camp-3d-walkthrough"],
     },
