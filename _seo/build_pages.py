@@ -31,7 +31,7 @@ FILMS = {
         "hls": "/media/work-2/index.m3u8", "poster": "/media/poster-camp.jpg",
         "dur": "PT40S", "date": "2026-12-13",
         "title": "Labour camp for 500 workers",
-        "line": "From the floor plan to two finished G+1 blocks, then a walk inside the dorms",
+        "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order.",
         "tag": "Prefab · labour camp", "ask": "labour camp", "client": "Client: Tata",
     },
     "rooftop": {
@@ -49,8 +49,8 @@ FILMS = {
         "hls": "/media/work-3/index.m3u8", "poster": "/media/poster-jetty.jpg",
         "dur": "PT39S", "date": "2026-12-13",
         "title": "Site office on a sea wall",
-        "line": "Frame, walls and roof rise off the plan, then a walk through the furnished offices",
-        "tag": "Prefab · site office", "ask": "site office", "client": "Client: VSL",
+        "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.",
+        "tag": "Prefab steel · site office", "ask": "site office", "client": "Client: VSL",
     },
 }
 
@@ -66,12 +66,13 @@ SCROLLS = {
                "intro": "One steel shed, built part by part.",
                "lead": "Frame, wall panels and roof go up in order, then every room is fitted out: thirteen rooms, seven cubicles and a conference hall.",
                "name": "Prefab site office, scroll-to-build film", "dur": "PT43S",
-               "client": "Client: VSL", "tag": "Steel · site office", "film": "jetty",
+               "client": "Client: VSL", "tag": "Prefab steel · site office", "film": "jetty",
                "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out."},
 }
 
-INR_OFFER = ("Our standard rate is <b>&#8377;40,000 per minute</b> of film. "
-             "On your first project, take our starter package: <b>a 2-minute film and 7 stills for &#8377;20,000</b>.")
+INR_OFFER = ("Starter package, first project only: <b>&#8377;20,000 for a 2-minute film + 7 stills</b>. "
+             "The same film at our standard rate of &#8377;40,000 per minute is &#8377;80,000. "
+             "From your second project: <b>&#8377;40,000 per minute</b> of film.")
 
 PAGES = [
     {
@@ -82,7 +83,7 @@ PAGES = [
         "eyebrow": "Pre-engineered buildings",
         "h1": "PEB construction animation, made from your drawings",
         "lead": "A 3D film of your pre-engineered building going up in the real erection order, for tenders, client approvals and sales. Send a GA drawing or STAAD file and get a fixed quote within 12 hours.",
-        "scroll": "camp", "films": [],
+        "scroll": "office", "films": [],
         "body": """
 <p>Pre-engineered buildings are hard to sell from a set of drawings. A <b>PEB construction animation</b> shows your client the finished shed, and how your team will put it up, before a single member is fabricated.</p>
 <h3>What the film shows</h3>
@@ -152,7 +153,7 @@ PAGES = [
 <p>Tensile fabricators pitching a design, architects presenting to a client, and contractors who need to show the build sequence in a tender.</p>
 """,
         "faq": [
-            ("Can you show the canopy at night with lighting?", "Yes. We can light the finished structure and show it at dusk or night, as in the film on this page."),
+            ("Can you show the canopy at night with lighting?", "Yes. We can light the finished structure and show it at dusk or night, as in the films on this page."),
         ],
         "related": ["steel-structure-erection-animation", "peb-construction-animation", "3d-construction-animation-mumbai"],
     },
@@ -248,12 +249,12 @@ PAGES = [
         "h1": "3D construction animation for contractors in the UAE and the Gulf",
         "lead": "Build-up films of steel, PEB, tensile and prefab structures for contractors in Dubai, Abu Dhabi and across the GCC. Made in Mumbai, delivered online in 5-7 working days.",
         "scroll": "camp", "films": ["canopy", "jetty"],
-        "offer": "On your first project, take our starter package: <b>a 2-minute film and 7 stills for AED 800</b>. Send a drawing for a fixed quote within 12 hours.",
+        "offer": "Starter package, first project only: <b>AED 800 for a 2-minute film + 7 stills</b>. From your second project: <b>AED 1,600 per minute</b> of film. Send a drawing for a fixed quote within 12 hours.",
         "body": """
 <p>We make <b>construction sequence animations</b> for Gulf contractors, steel fabricators and PEB suppliers who need a clear film for a tender, a consultant review or a client presentation.</p>
 <h3>How it works from the UAE</h3>
 <ul>
-<li>Send your drawings or model on WhatsApp or email</li>
+<li>Send your drawings or model on WhatsApp</li>
 <li>Get a fixed price and delivery date within 12 hours</li>
 <li>Review drafts online, with 7 revisions included</li>
 </ul>
@@ -272,7 +273,7 @@ PAGES = [
         "desc": "What a 3D construction animation costs: Rs 40,000 per minute standard, starter package Rs 20,000 for a 2-minute film and 7 stills on your first project. Fixed quote in 12 hours.",
         "eyebrow": "Pricing",
         "h1": "What does a 3D construction animation cost?",
-        "lead": "We price by the minute of finished film, and every quote is fixed before we start.",
+        "lead": "Starter package: \u20b920,000 for a 2-minute film + 7 stills on your first project. Standard rate: \u20b940,000 per minute of finished film. Every quote is fixed before we start.",
         "scroll": "office", "films": [],
         "body": """
 <h3>What changes the price</h3>
@@ -292,13 +293,18 @@ PAGES = [
 """,
         "faq": [
             ("How do I get an exact price?", "Send one general-arrangement drawing on WhatsApp. You get a fixed price and a delivery date within 12 hours."),
-            ("Who gets the starter package?", "Every new client, on their first project: a 2-minute film and 7 stills for &#8377;20,000."),
+            ("Who gets the starter package?", "Every new client, on their first project: a 2-minute film and 7 stills for \u20b920,000."),
+            ("Why is the starter package so much lower?", "It is our introduction price, so you can judge our work on one real project of your own. From your second project the standard rate of \u20b940,000 per minute applies."),
         ],
         "related": ["peb-construction-animation", "3d-construction-animation-mumbai", "prefab-labour-camp-3d-walkthrough"],
     },
 ]
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
+
+# page heroes: our own blueprint / hologram stills, no watermark (Vedant 17 Dec: "hero without watermarks, just a plain blueprint or a blueprint hologram")
+# a page that shows the camp below opens on the office drawing, and the other way round, so no project appears twice
+BLUEPRINT = {"camp": "/media/blueprint-office.jpg", "office": "/media/blueprint-camp.jpg"}
 
 def _wa_icon():
     # the WhatsApp icon, taken from the floating button on the home page so the two stay identical
@@ -413,7 +419,7 @@ def page(p):
         cls = {1: "work one", 2: "work"}.get(len(items), "work three")
         sub = ("Tap play for the short film, or watch the whole build as you scroll, part by part; nothing loads until you tap."
                if p.get("scroll") else "Short previews. Tap play.")
-        films = (f'<section id="work"><div class="wrap"><div class="eyebrow">Our work</div><h2>{"Our project" if len(items) == 1 else "Clients and projects"}</h2>'
+        films = (f'<section id="work"><div class="wrap"><div class="eyebrow">Our work</div><h2>{"One of our projects" if len(items) == 1 else "Clients and projects"}</h2>'
                  f'<p class="sub">{sub}</p><div class="{cls}">' + "".join(items) + "</div></div></section>")
     offer = p.get("offer", INR_OFFER + " Send one drawing for a fixed quote within 12 hours.")
     faq = "".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p["faq"])
@@ -444,10 +450,11 @@ def page(p):
 <header><div class="wrap">
   <a class="logo" href="/"><i>▲</i> AerOS 3D Works</a>
   <nav><a href="/#work">Work</a><a href="/#make">What we make</a><a href="/3d-construction-animation-cost/">Pricing</a><a class="btn primary" style="margin-left:22px;padding:9px 16px" href="#contact">Get a quote</a></nav>
+  <details class="mnav"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="/#work">Work</a><a href="/3d-construction-animation-cost/">Pricing</a><a href="/#how">How it works</a><a href="#contact">Contact</a></div></details>
 </div></header>
 
 <div class="wrap crumbs"><a href="/">AerOS 3D Works</a> › {html.escape(p["nav"])}</div>
-<div class="hero svc-hero"><img class="svc-bg" src="{(SCROLLS[p["scroll"]]["base"] + "/first.jpg") if p.get("scroll") else (FILMS[p["films"][0]]["poster"] if p["films"] else "/media/scroll-office/first.jpg")}" alt="" aria-hidden="true"><div class="wrap">
+<div class="hero svc-hero"><img class="svc-bg" src="{BLUEPRINT.get(p.get("scroll"), "/media/hero-blueprint.jpg")}" alt="" aria-hidden="true"><div class="wrap">
   <div class="eyebrow">{html.escape(p["eyebrow"])}</div>
   <h1>{html.escape(p["h1"])}</h1>
   <p class="lead">{html.escape(p["lead"])}</p>
@@ -485,9 +492,11 @@ def page(p):
     <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a quote within 12 hours.</p></div>
     <div class="cta"><a class="btn wa-btn" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener">WhatsApp {PHONE}</a><a class="btn" href="tel:+919322256021">Call {PHONE}</a></div>
   </div>
+  <p class="where">AerOS 3D Works · Worli, Mumbai, India</p>
 </div></section>
 
-<footer><div class="wrap">{footer_nav()}© 2026 AerOS 3D Works, Mumbai · <a href="/">aeros.site</a></div></footer>
+<footer><div class="wrap">{footer_nav()}© 2026 AerOS 3D Works, Worli, Mumbai · <a href="/">aeros.site</a></div></footer>
+<div class="mbar"><a class="w" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener">WhatsApp a drawing</a><a class="c" href="tel:+919322256021">Call</a></div>
 <a class="wa" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}</a>
 <script src="/site.js"></script>
 <script src="/assets/motion.js"></script>

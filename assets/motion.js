@@ -65,7 +65,7 @@
     var cio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { cio.unobserve(e.target); countUp(e.target); } });
     }, { threshold: 0.6 });
-    var watch = function () { $$(".fact b, .offer .price .now b").forEach(function (el) { if (!el._cu) { el._cu = 1; cio.observe(el); } }); };
+    var watch = function () { $$(".fact b").forEach(function (el) { if (!el._cu) { el._cu = 1; cio.observe(el); } }); };
     watch();
     // the build film fills its facts once its data has loaded
     if ("MutationObserver" in window) $$("[data-stats]").forEach(function (box) { new MutationObserver(watch).observe(box, { childList: true }); });
@@ -97,4 +97,11 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   frame();
+})();
+
+/* phone menu: close it after a link is tapped or when tapping elsewhere */
+(function () {
+  var m = document.querySelector(".mnav"); if (!m) return;
+  m.addEventListener("click", function (e) { if (e.target.closest("a")) m.open = false; });
+  document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
 })();

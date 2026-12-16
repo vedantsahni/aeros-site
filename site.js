@@ -46,6 +46,13 @@
   /* ---------- hero film: start it even where autoplay is held back (Low Power Mode, in-app browsers) ---------- */
   (function hero() {
     var v = $(".hero-bg"); if (!v || !v.play) return; // a still picture needs no starting
+    // the blueprint loop: its still (the poster) is always there; the film is fetched only where it is welcome
+    if (v.dataset.lo) {
+      var c = navigator.connection || {};
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (c.saveData || calm || /(^|-)2g$/.test(c.effectiveType || "")) return;
+      v.src = (window.innerWidth <= 760 || /3g/.test(c.effectiveType || "")) ? v.dataset.lo : v.dataset.hi;
+    }
     v.muted = true;
     var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     go();

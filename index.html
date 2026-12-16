@@ -318,7 +318,8 @@
   @media (max-width: 767px) {
     .wrap { padding: 0 18px; }
     section { padding: 48px 0; }
-    .hero-full { display: block; min-height: 0; padding: 44px 0 40px; }
+    .hero-full { display: block; min-height: 0; padding: 0 0 40px; }
+    .hero-full .hero-in { margin-top: -34px; }
     .hero-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4/3; animation: none; transform: none; }
     .hero-shade { inset: 0 0 auto 0; height: calc(75vw + 2px); background: linear-gradient(0deg, var(--page) 0%, rgba(14,16,19,0) 38%); }
 
@@ -387,21 +388,24 @@
   @media (max-width: 720px) { .hero-cap { position: relative; right: auto; bottom: auto; display: inline-block; margin: 16px 22px 0; font-size: 11px; } .hero-loop { opacity: .55; } }
   @media (prefers-reduced-motion: reduce) { .hero-loop { display: none; } }
 </style>
+<link rel="preload" as="image" href="media/hero-blueprint.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/motion.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#"><i>▲</i> AerOS 3D Works</a>
-  <nav><a href="#work">Work</a><a href="#make">What we make</a><a href="#how">How it works</a><a class="btn primary" style="margin-left:22px;padding:9px 16px" href="#contact">Get a quote</a></nav>
+  <nav><a href="#work">Work</a><a href="#make">What we make</a><a href="#how">How it works</a><a href="/3d-construction-animation-cost/">Pricing</a><a class="btn primary" style="margin-left:22px;padding:9px 16px" href="#contact">Get a quote</a></nav>
+  <details class="mnav"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="#work">Work</a><a href="/3d-construction-animation-cost/">Pricing</a><a href="#how">How it works</a><a href="#contact">Contact</a></div></details>
 </div></header>
 
 <div class="hero hero-full">
-  <img class="hero-bg" src="media/scroll-camp/first.jpg" alt="" aria-hidden="true" fetchpriority="high"><div class="hero-shade"></div>
+  <video class="hero-bg" muted loop playsinline preload="none" poster="media/hero-blueprint.jpg" data-lo="media/hero-blueprint-480.mp4" data-hi="media/hero-blueprint.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video><div class="hero-shade"></div>
   <div class="wrap hero-in">
     <div class="eyebrow">3D construction animation · Mumbai</div>
     <h1>Watch your building go up, <em>before it's built.</em></h1>
     <p class="lead">Realistic 3D construction animations and walkthroughs that show your structure being erected part by part, made straight from your drawings. For tenders, client approvals and marketing.</p>
+    <p class="hero-price">Starter package: <b>&#8377;20,000</b> for a 2-minute film + 7 stills on your first project. <a href="#offer">What you get</a></p>
     <div class="cta"><a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn glass big" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch it build</a></div>
     <div class="facts">
       <div class="fact"><b>12 hours</b><span>to your quote</span></div>
@@ -431,7 +435,7 @@
     </div>
     <div class="card pick" data-for="build-office">
       <div class="player" data-hls="media/work-3/index.m3u8"><video preload="none" playsinline poster="media/poster-jetty.jpg"></video><button type="button" class="playbtn" aria-label="Play: Site office on a sea wall"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
-      <div class="t"><span class="client">Client: VSL</span><span class="tag">Steel · site office</span><b>Site office on a sea wall</b><span>A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.</span><button type="button" class="btn pick-go" data-watch><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> <span>Watch it build as you scroll</span></button><p class="note" data-net hidden>Your connection looks slow, so the film waits for your tap.</p></div>
+      <div class="t"><span class="client">Client: VSL</span><span class="tag">Prefab steel · site office</span><b>Site office on a sea wall</b><span>A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out.</span><button type="button" class="btn pick-go" data-watch><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> <span>Watch it build as you scroll</span></button><p class="note" data-net hidden>Your connection looks slow, so the film waits for your tap.</p></div>
     </div>
     <div class="card"><div class="player" data-hls="media/work-canopy/index.m3u8"><video preload="none" playsinline poster="media/poster-canopy.jpg"></video><button type="button" class="playbtn" aria-label="Play: Tensile canopy over a basketball court"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div><div class="t"><span class="client">Client under NDA</span><span class="tag">Tensile structure</span><b>Tensile canopy over a basketball court</b><span>Masts, arches and membrane in erection order, then the court under the canopy at dusk</span><a class="like" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20saw%20your%20tensile%20canopy%20film%20and%20would%20like%20a%20film%20like%20this%20for%20my%20project." target="_blank" rel="noopener">Want a film like this? Send a drawing</a></div></div>
   </div>
@@ -558,14 +562,15 @@
       </ul>
       <span class="enough">One general-arrangement drawing is enough for a quote.</span></div>
     <div class="step"><b>Quote in 12 hours</b><span>A fixed price and a delivery date, so you can plan around your tender.</span></div>
-    <div class="step"><b>Your film</b><span>Build-up film, walkthrough and stills in 5-7 working days, on the date we agreed. 7 revisions are included.</span></div>
+    <div class="step"><b>Your film</b><span>You get a first cut to check against your drawings. Ask for changes (7 revisions are included), then receive the final film and stills. 5-7 working days in all, on the date we agreed.</span></div>
   </div>
 </div></section>
 
 <section id="offer" class="offer-wrap"><div class="wrap">
   <div class="offer">
     <div><div class="eyebrow">For new clients</div><h2>Starter package for your first project.</h2>
-      <div class="price"><div class="now"><b>&#8377;20,000</b><span>2-minute film + 7 stills, first project</span></div><div class="was"><b>&#8377;40,000</b><span>standard rate per minute of film</span></div></div>
+      <div class="price"><div class="now"><b>&#8377;20,000</b><span>2-minute film + 7 stills, first project only</span></div><div class="was"><b>&#8377;80,000</b><span>the same film at our standard &#8377;40,000 per minute</span></div></div>
+      <p class="after">From your second project: &#8377;40,000 per minute of film. The starter package is our introduction price, so you can judge our work on one real project of your own.</p>
       <ul class="incl"><li>2-minute build-up film made from your drawings, in the real erection order</li><li>7 stills of your building</li><li>Ready in 5-7 working days</li><li>7 revisions included</li><li>Yours to use for tenders, approvals and marketing</li></ul>
       <p>Send one drawing. We reply within 12 hours with a fixed price and a delivery date, so you know exactly what you get before you commit.</p></div>
     <a class="btn wa-btn big" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20the%20starter%20package%20for%20my%20first%20project%20%282-minute%20film%20%2B%207%20stills%29." target="_blank" rel="noopener">Claim it on WhatsApp</a>
@@ -576,10 +581,10 @@
   <div class="eyebrow">Why us</div>
   <h2>Why AerOS 3D Works</h2>
   <div class="why">
-    <div><b>Engineering-true</b><span>Built from your structural model, not from a sketch: member sizes and erection order are right.</span></div>
+    <div><b>Engineering-true</b><span>Built from your own drawings and structural model, so member sizes and the erection order are right.</span></div>
     <div><b>Fixed date</b><span>Every quote comes with a fixed price and a delivery date you can plan your tender around.</span></div>
     <div><b>Walkable 3D too</b><span>The same model becomes a walkthrough your client can explore on a laptop.</span></div>
-    <div><b>Fast and patient</b><span>Your film in 5-7 working days, with 7 revisions included, so it matches your drawings before it goes to your client.</span></div>
+    <div><b>7 revisions included</b><span>Your film in 5-7 working days, with 7 revisions included, so it matches your drawings before it goes to your client.</span></div>
   </div>
 </div></section>
 
@@ -602,9 +607,11 @@
     <div><h2>Send us a drawing.</h2><p class="sub" style="margin:0">We'll reply with a fixed quote within 12 hours.</p><ul class="send-list"><li>A general-arrangement drawing (PDF or DWG) is enough to quote</li><li>Your STAAD, Tekla or Revit model, if you have one</li><li>A location pin or site photos, if you want the real surroundings</li></ul></div>
     <div class="cta"><a class="btn wa-btn" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp +91 93222 56021</a><a class="btn" href="tel:+919322256021">Call +91 93222 56021</a></div>
   </div>
+  <p class="where">AerOS 3D Works · Worli, Mumbai, India</p>
 </div></section>
 
-<footer><div class="wrap"><nav aria-label="Services"><a href="/peb-construction-animation/">PEB construction animation</a><a href="/steel-structure-erection-animation/">Steel structure erection animation</a><a href="/tensile-structure-3d-animation/">Tensile structure 3D animation</a><a href="/prefab-labour-camp-3d-walkthrough/">Prefab, labour camp and site office walkthroughs</a><a href="/staad-tekla-model-to-3d-animation/">STAAD, Tekla and Revit model to 3D animation</a><a href="/3d-construction-animation-mumbai/">3D build-up films for builders in Mumbai</a><a href="/3d-construction-animation-uae/">3D construction animation for UAE and Gulf</a><a href="/3d-construction-animation-cost/">3D construction animation cost</a></nav>© 2026 AerOS 3D Works, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" and "Inspired" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> · Beethoven, "Moonlight" Sonata, Musopen recording, public domain</span></div></footer>
+<footer><div class="wrap"><nav aria-label="Services"><a href="/peb-construction-animation/">PEB construction animation</a><a href="/steel-structure-erection-animation/">Steel structure erection animation</a><a href="/tensile-structure-3d-animation/">Tensile structure 3D animation</a><a href="/prefab-labour-camp-3d-walkthrough/">Prefab, labour camp and site office walkthroughs</a><a href="/staad-tekla-model-to-3d-animation/">STAAD, Tekla and Revit model to 3D animation</a><a href="/3d-construction-animation-mumbai/">3D build-up films for builders in Mumbai</a><a href="/3d-construction-animation-uae/">3D construction animation for UAE and Gulf</a><a href="/3d-construction-animation-cost/">3D construction animation cost</a></nav>© 2026 AerOS 3D Works, Worli, Mumbai · aeros.site<br><span style="font-size:11px;opacity:.7">Music: "Groove Grove" and "Inspired" by Kevin MacLeod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a> · Beethoven, "Moonlight" Sonata, Musopen recording, public domain</span></div></footer>
+<div class="mbar"><a class="w" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener">WhatsApp a drawing</a><a class="c" href="tel:+919322256021">Call</a></div>
 <a class="wa" href="https://wa.me/919322256021?text=Hi%20AerOS%203D%20Works%2C%20I%20would%20like%20a%20quote%20for%20a%20build-up%20film." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.53A11.33 11.33 0 0 0 12.04.63C5.76.63.65 5.74.65 12.02c0 2.01.52 3.97 1.52 5.7L.55 23.62l6.04-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg></a>
 <script>(function(){var v=document.querySelector(".hero-loop");if(!v)return;var c=navigator.connection||{};if(c.saveData||matchMedia("(prefers-reduced-motion: reduce)").matches){v.remove();return}document.addEventListener("visibilitychange",function(){document.hidden?v.pause():v.play().catch(function(){})})})();</script>
 <script src="site.js"></script>
