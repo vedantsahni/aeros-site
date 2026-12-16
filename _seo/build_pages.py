@@ -21,25 +21,53 @@ FILMS = {
         "desc": "A tensile sports canopy going up part by part from the drawings, then a walk under the canopy and the court at dusk.",
         "hls": "/media/work-canopy/index.m3u8", "poster": "/media/poster-canopy.jpg",
         "dur": "PT41S", "date": "2026-12-13",
-        "title": "Tensile sports canopy, build-up preview",
-        "line": "Part by part from the drawings, then a walk under the canopy and the court at dusk",
+        "title": "Tensile canopy over a basketball court",
+        "line": "Masts, arches and membrane in erection order, then the court under the canopy at dusk",
+        "tag": "Tensile structure", "ask": "tensile canopy", "client": "Client under NDA",
     },
     "camp": {
         "name": "Prefab labour camp, 3D build-up film and walkthrough",
         "desc": "A prefab labour camp built from the floor plan: two blocks assembled in erection order, then a walk inside the dorms.",
         "hls": "/media/work-2/index.m3u8", "poster": "/media/poster-camp.jpg",
         "dur": "PT40S", "date": "2026-12-13",
-        "title": "Labour camp, build-up preview",
-        "line": "From the floor plan to two finished blocks, then a walk inside the dorms",
+        "title": "Labour camp for 500 workers",
+        "line": "From the floor plan to two finished G+1 blocks, then a walk inside the dorms",
+        "tag": "Prefab · labour camp", "ask": "labour camp", "client": "Client: Tata",
+    },
+    "rooftop": {
+        "name": "Rooftop court canopy, one-shot 3D film",
+        "desc": "One unbroken shot from the city skyline down to a steel and fabric canopy over a rooftop court: 18.9 m clear span, monsoon rain, dusk.",
+        "hls": "/media/work-rooftop/index.m3u8", "poster": "/media/poster-rooftop.jpg",
+        "dur": "PT35S", "date": "2026-12-16",
+        "title": "Rooftop court canopy, one unbroken shot",
+        "line": "From the city skyline down to a rooftop court: an 18.9 m clear span, monsoon rain running off the fabric, then dusk",
+        "tag": "Steel + fabric · rooftop canopy", "ask": "rooftop canopy", "client": "Client under NDA",
     },
     "jetty": {
         "name": "Prefab site office on a jetty, 3D build-up film",
         "desc": "A prefab site office whose frame, walls and roof rise off the plan, then a walk through the furnished offices.",
         "hls": "/media/work-3/index.m3u8", "poster": "/media/poster-jetty.jpg",
         "dur": "PT39S", "date": "2026-12-13",
-        "title": "Site office on a jetty, build-up preview",
-        "line": "Frame, walls and roof rise off the plan, then the furnished offices",
+        "title": "Site office on a sea wall",
+        "line": "Frame, walls and roof rise off the plan, then a walk through the furnished offices",
+        "tag": "Prefab · site office", "ask": "site office", "client": "Client: VSL",
     },
+}
+
+# scroll-to-build films (the page's scroll drives the film; site.js "watch it build"). One per page at most.
+SCROLLS = {
+    "camp": {"base": "/media/scroll-camp", "title": "Labour camp for 500 workers",
+             "intro": "Two mirrored G+1 blocks, built part by part.",
+             "lead": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, straight from the drawings.",
+             "name": "Prefab labour camp, scroll-to-build film", "dur": "PT41S",
+             "client": "Client: Tata", "tag": "Prefab · labour camp", "film": "camp",
+             "line": "Two mirrored G+1 blocks, 44 rooms and three toilet blocks, going up in the real erection order."},
+    "office": {"base": "/media/scroll-office", "title": "Site office on a sea wall",
+               "intro": "One steel shed, built part by part.",
+               "lead": "Frame, wall panels and roof go up in order, then every room is fitted out: thirteen rooms, seven cubicles and a conference hall.",
+               "name": "Prefab site office, scroll-to-build film", "dur": "PT43S",
+               "client": "Client: VSL", "tag": "Steel · site office", "film": "jetty",
+               "line": "A steel shed on a sea wall: frame, wall panels and roof, then every room fitted out."},
 }
 
 INR_OFFER = ("Our standard rate is <b>&#8377;40,000 per minute</b> of film. "
@@ -49,12 +77,12 @@ PAGES = [
     {
         "slug": "peb-construction-animation",
         "nav": "PEB construction animation",
-        "title": "PEB Construction Animation & Erection Sequence Video | AerOS 3D Works",
-        "desc": "3D animation of your pre-engineered building going up: columns, rafters, purlins, bracing and sheeting in erection order, made from your STAAD or GA drawings. Quote in 12 hours.",
+        "title": "PEB Construction Animation & Erection Sequence | AerOS",
+        "desc": "3D animation of your pre-engineered building going up in erection order: columns, rafters, purlins, bracing, sheeting. From your STAAD or GA drawings.",
         "eyebrow": "Pre-engineered buildings",
         "h1": "PEB construction animation, made from your drawings",
         "lead": "A 3D film of your pre-engineered building going up in the real erection order, for tenders, client approvals and sales. Send a GA drawing or STAAD file and get a fixed quote within 12 hours.",
-        "films": ["canopy"],
+        "scroll": "camp", "films": [],
         "body": """
 <p>Pre-engineered buildings are hard to sell from a set of drawings. A <b>PEB construction animation</b> shows your client the finished shed, and how your team will put it up, before a single member is fabricated.</p>
 <h3>What the film shows</h3>
@@ -74,17 +102,17 @@ PAGES = [
             ("Can you show our erection methodology step by step?", "Yes. We follow the order your team will erect in, and can label each stage on screen for a tender or method statement."),
             ("Do you need the full STAAD model?", "No. A GA drawing is enough to quote. The model helps us get every member right in the film."),
         ],
-        "related": ["steel-structure-erection-animation", "staad-tekla-model-to-3d-animation", "3d-construction-animation-cost"],
+        "related": ["steel-structure-erection-animation", "3d-construction-animation-mumbai", "3d-construction-animation-cost"],
     },
     {
         "slug": "steel-structure-erection-animation",
         "nav": "Steel structure erection animation",
-        "title": "Steel Structure Erection Animation & Construction Sequence Video | AerOS",
-        "desc": "Construction sequence animation for steel structures: a 3D film of your building erected part by part in the right order, for tenders, method statements and client approvals.",
+        "title": "Steel Structure Erection Animation | AerOS 3D Works",
+        "desc": "A 3D film of your steel structure erected part by part in the right order, for tenders, method statements and client approvals. Quote in 12 hours.",
         "eyebrow": "Steel structures",
         "h1": "Steel structure erection animation and construction sequence videos",
         "lead": "Show how your steel structure goes up, member by member and stage by stage. Made from your drawings, ready in 5-7 working days.",
-        "films": ["canopy"],
+        "scroll": "office", "films": ["rooftop"],
         "body": """
 <p>A <b>construction sequence animation</b> turns your erection plan into a short film anyone in the room can follow: the client, the consultant, or the tender committee.</p>
 <h3>Where contractors use it</h3>
@@ -106,11 +134,11 @@ PAGES = [
         "slug": "tensile-structure-3d-animation",
         "nav": "Tensile structure 3D animation",
         "title": "Tensile Structure 3D Animation & Walkthrough | AerOS 3D Works",
-        "desc": "3D animation of tensile and membrane structures: masts, arches, cables and fabric going up, then a walk under the canopy. For tensile fabricators, architects and contractors.",
+        "desc": "3D animation of tensile and membrane structures: masts, arches, cables and fabric going up, then a walk under the canopy. For fabricators and contractors.",
         "eyebrow": "Tensile and membrane structures",
         "h1": "Tensile structure 3D animation",
         "lead": "Masts, arches, cables and membrane going up in order, then a walk under the finished canopy. A film your client understands at first look.",
-        "films": ["canopy"],
+        "scroll": None, "films": ["rooftop", "canopy"],
         "body": """
 <p>Tensile and fabric structures are hard to picture from a 2D drawing. A <b>tensile structure 3D animation</b> shows the steel going up, the membrane going on, and how the space feels underneath, by day or at dusk.</p>
 <h3>What we make films of</h3>
@@ -126,17 +154,17 @@ PAGES = [
         "faq": [
             ("Can you show the canopy at night with lighting?", "Yes. We can light the finished structure and show it at dusk or night, as in the film on this page."),
         ],
-        "related": ["steel-structure-erection-animation", "peb-construction-animation", "3d-construction-animation-cost"],
+        "related": ["steel-structure-erection-animation", "peb-construction-animation", "3d-construction-animation-mumbai"],
     },
     {
         "slug": "prefab-labour-camp-3d-walkthrough",
         "nav": "Prefab, labour camp and site office walkthroughs",
-        "title": "Labour Camp, Porta Cabin & Prefab Site Office 3D Walkthrough | AerOS",
-        "desc": "3D build-up films and walkthroughs of prefab labour camps, porta cabins and site offices: blocks assembled in order, then a walk through the rooms. Made from your layout.",
+        "title": "Labour Camp & Prefab Site Office 3D Walkthrough | AerOS",
+        "desc": "Build-up films and walkthroughs of prefab labour camps, porta cabins and site offices: blocks assembled in order, then a walk through the rooms.",
         "eyebrow": "Prefab buildings",
         "h1": "3D walkthroughs of labour camps, porta cabins and prefab site offices",
         "lead": "Show your client the whole camp or site office before it is built: blocks assembled in order, then a walk through the dorms, toilets, canteen and offices.",
-        "films": ["camp", "jetty"],
+        "scroll": "camp", "films": ["jetty"],
         "body": """
 <p>Prefab camps and site offices are often bought on a layout drawing alone. A <b>labour camp 3D walkthrough</b> lets the client see room sizes, circulation and finishes, and approve faster.</p>
 <h3>What we make films of</h3>
@@ -158,11 +186,11 @@ PAGES = [
         "slug": "staad-tekla-model-to-3d-animation",
         "nav": "STAAD, Tekla and Revit model to 3D animation",
         "title": "STAAD, Tekla or Revit Model to 3D Animation | AerOS 3D Works",
-        "desc": "Turn your STAAD.Pro, Tekla, Revit or IFC model into a realistic 3D build-up film and walkthrough. Engineering-true member sizes and erection order. Quote in 12 hours.",
+        "desc": "Turn your STAAD.Pro, Tekla, Revit or IFC model into a realistic 3D build-up film and walkthrough, with true member sizes and erection order.",
         "eyebrow": "From your model",
         "h1": "From your STAAD, Tekla or Revit model to a 3D animation",
         "lead": "You already have the structural model. We turn it into a realistic film of the building going up, with the same members, sizes and order.",
-        "films": ["canopy"],
+        "scroll": "office", "films": ["canopy"],
         "body": """
 <p>Most visualisation studios start from an architect's sketch. We start from the <b>engineering model</b>, so the film shows what will actually be fabricated and erected.</p>
 <h3>Files we work from</h3>
@@ -183,38 +211,43 @@ PAGES = [
     },
     {
         "slug": "3d-construction-animation-mumbai",
-        "nav": "3D construction animation in Mumbai",
-        "title": "3D Construction Animation & Walkthrough Studio in Mumbai | AerOS 3D Works",
-        "desc": "Mumbai studio making 3D construction animations, build-up films and walkthroughs for contractors, PEB makers and developers across Maharashtra and India. Quote in 12 hours.",
-        "eyebrow": "Mumbai",
-        "h1": "3D construction animation studio in Mumbai",
-        "lead": "Build-up films and 3D walkthroughs for contractors, PEB makers, EPC firms and developers in Mumbai, Thane, Navi Mumbai, Pune and across India.",
-        "films": ["canopy", "camp"],
+        "nav": "3D build-up films for builders in Mumbai",
+        "title": "3D Build-up Films for Builders in Mumbai | AerOS 3D Works",
+        "desc": "3D construction animation in Mumbai: build-up films of PEB, steel and prefab projects for builders and contractors, made from your drawings.",
+        "eyebrow": "3D construction animation · Mumbai",
+        "h1": "3D build-up films for builders in Mumbai",
+        "lead": "A 3D film of your building going up in the real erection order, made from your drawings. For builders, contractors, PEB makers and EPC firms in Mumbai, Thane, Navi Mumbai and Pune.",
+        "no_days": True,
+        "scroll": "office", "films": ["camp"],
         "body": """
-<p>AerOS 3D Works is a <b>3D construction animation</b> studio in Mumbai. We make films that show your building being erected part by part, from your own drawings, for tenders, approvals and marketing.</p>
+<p>Mumbai projects are sold and approved long before the first column goes up. A <b>3D build-up film</b> shows your client, your lender or a tender committee the finished building and how it will be put up, from your own drawings, so nobody has to picture it from a GA sheet.</p>
+<h3>PEB and steel projects</h3>
+<p>Industrial sheds, warehouses and factory buildings around Bhiwandi, Taloja, Thane and Navi Mumbai are mostly <a href="/peb-construction-animation/">pre-engineered buildings</a> and <a href="/steel-structure-erection-animation/">steel structures</a>. We show them going up member by member: anchor bolts, columns and rafters, purlins and bracing, then sheeting, with the true member sizes from your STAAD, Tekla or GA drawings.</p>
+<h3>Site offices, labour camps and canopies</h3>
+<p>For contractors setting up a site, we make films of <a href="/prefab-labour-camp-3d-walkthrough/">labour camps and site offices</a> assembled block by block, and of <a href="/tensile-structure-3d-animation/">tensile canopies</a> over courts and walkways, with a walk through the finished rooms.</p>
 <h3>Working with us</h3>
 <ul>
-<li>Send a drawing on WhatsApp and get a fixed price and delivery date within 12 hours</li>
-<li>Your film is ready in 5-7 working days, with 7 revisions included</li>
-<li>We work remotely with clients anywhere in India, so you do not need to visit</li>
+<li>Send a drawing on WhatsApp and get a fixed price and a delivery date within 12 hours</li>
+<li>7 revisions are included, so the film matches your drawings before it goes to your client</li>
+<li>Reviews happen on WhatsApp and video calls, so you do not need to come to us</li>
 </ul>
-<h3>What we make films of</h3>
-<p><a href="/peb-construction-animation/">PEB buildings</a>, <a href="/steel-structure-erection-animation/">steel structures</a>, <a href="/tensile-structure-3d-animation/">tensile canopies</a>, <a href="/prefab-labour-camp-3d-walkthrough/">labour camps and site offices</a>, factories and warehouses.</p>
 """,
         "faq": [
+            ("Do you need to visit the site?", "No. Your drawings are enough. A location pin or a few site photos help if you want the real surroundings in the film."),
+            ("Can you work from a STAAD or Tekla model?", "Yes. A model gives the exact member sizes. Without one, a general-arrangement drawing is enough to quote."),
             ("Do you work outside Mumbai?", "Yes. Drawings and reviews happen online, so we work with clients across India and in the Gulf."),
         ],
-        "related": ["3d-construction-animation-cost", "peb-construction-animation", "3d-construction-animation-uae"],
+        "related": ["peb-construction-animation", "steel-structure-erection-animation", "3d-construction-animation-cost"],
     },
     {
         "slug": "3d-construction-animation-uae",
         "nav": "3D construction animation for UAE and Gulf",
-        "title": "3D Construction Animation for UAE & Gulf Contractors | AerOS 3D Works",
+        "title": "3D Construction Animation for UAE & Gulf | AerOS 3D Works",
         "desc": "3D build-up films and construction sequence animations for steel, PEB and prefab projects in Dubai, Abu Dhabi and the Gulf. New client rate AED 800 per minute.",
         "eyebrow": "UAE and the Gulf",
         "h1": "3D construction animation for contractors in the UAE and the Gulf",
         "lead": "Build-up films of steel, PEB, tensile and prefab structures for contractors in Dubai, Abu Dhabi and across the GCC. Made in Mumbai, delivered online in 5-7 working days.",
-        "films": ["canopy", "jetty"],
+        "scroll": "camp", "films": ["canopy", "jetty"],
         "offer": "New clients pay <b>AED 800 per minute</b> of film on their first two projects. Send a drawing for a fixed quote within 12 hours.",
         "body": """
 <p>We make <b>construction sequence animations</b> for Gulf contractors, steel fabricators and PEB suppliers who need a clear film for a tender, a consultant review or a client presentation.</p>
@@ -235,12 +268,12 @@ PAGES = [
     {
         "slug": "3d-construction-animation-cost",
         "nav": "3D construction animation cost",
-        "title": "3D Construction Animation Cost per Minute in India | AerOS 3D Works",
-        "desc": "What a 3D construction animation or walkthrough costs: Rs 40,000 per minute standard, Rs 20,000 per minute on a new client's first two projects. Fixed quote in 12 hours.",
+        "title": "3D Construction Animation Cost per Minute, India | AerOS",
+        "desc": "What a 3D construction animation costs: Rs 40,000 per minute standard, Rs 20,000 per minute on a new client's first two projects. Fixed quote in 12 hours.",
         "eyebrow": "Pricing",
         "h1": "What does a 3D construction animation cost?",
         "lead": "We price by the minute of finished film, and every quote is fixed before we start.",
-        "films": [],
+        "scroll": "office", "films": [],
         "body": """
 <h3>What changes the price</h3>
 <ul>
@@ -300,7 +333,47 @@ def card(key):
     f = FILMS[key]
     return (f'<div class="card"><div class="player" data-hls="{f["hls"]}"><video preload="none" playsinline '
             f'poster="{f["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {html.escape(f["title"])}">'
-            f'{PLAY}</button></div><div class="t"><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span></div></div>')
+            f'{PLAY}</button></div><div class="t"><span class="client">{html.escape(f["client"])}</span><span class="tag">{html.escape(f["tag"])}</span><b>{html.escape(f["title"])}</b><span>{html.escape(f["line"])}</span>'
+            f'<a class="like" href="{html.escape(wa_link("Hi AerOS 3D Works, I saw your " + f["ask"] + " film and would like a film like this for my project."))}" target="_blank" rel="noopener">Want a film like this? Send a drawing</a></div></div>')
+
+
+
+SCROLL_TPL = '<section id="build" class="film" aria-label="Watch it build" data-base="media/scroll-camp" data-lo="build-480.mp4" data-hi="build-720.mp4" data-slow="1.6" data-after="#work">\n  <a class="skiplink" href="#work" data-film-skip>Skip the film and go to our work</a>\n  <div class="film-wrap" id="filmWrap">\n    <div class="film-stage" id="filmStage">\n      <video class="fv lo" muted playsinline preload="auto" aria-label="Labour camp: watch it build"></video>\n      <video class="fv hi" muted playsinline preload="auto" aria-hidden="true"></video>\n      <div class="film-shade"></div>\n      <div class="film-info" hidden>\n        <div class="wrap">\n          <div class="eyebrow">Watch it build</div>\n          <h2>Labour camp for 500 workers</h2>\n          <p class="lead">Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, straight from the drawings.</p>\n          <div class="facts" data-stats></div>\n          <p class="more">Want a film like this for your building? Send us your drawings or STAAD file.</p>\n          <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-again>Watch it build again <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>\n        </div>\n      </div>\n      <div class="film-load" role="status" aria-live="polite">\n        <div><div class="pct">0%</div><div class="bar"><i></i></div><b>Loading the build film</b><span>You can scroll on and read meanwhile</span></div>\n      </div>\n      <div class="film-text">\n        <div class="wrap">\n          <div class="film-left" aria-live="polite">\n            <div class="film-intro">\n              <div class="eyebrow">Watch it build · scroll</div>\n              <h2>Labour camp for 500 workers</h2>\n              <p data-stat0>Two mirrored G+1 blocks, built part by part.</p>\n              <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-play-intro hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Play the film</button></div>\n            </div>\n            <div class="film-block" hidden><div class="eyebrow"></div><h3></h3><p></p></div>\n          </div>\n          <div class="film-right">\n            <a class="btn primary fup" href="#contact" data-film-quote hidden>Get a quote</a>\n            <div class="film-pct" hidden><div><span>Erection</span><b>0%</b></div><div class="bar"><i></i></div></div>\n          </div>\n        </div>\n      </div>\n      <nav class="film-rail" aria-label="Film chapters" hidden></nav>\n      <div class="film-prog"></div>\n      <div class="film-hint" hidden><div>Scroll to watch it build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m7 6 5 5 5-5M7 13l5 5 5-5"/></svg></div></div>\n      <div class="film-ctl">\n        <button type="button" class="pill" data-play hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play</span></button>\n        <button type="button" class="pill" data-film-skip>Skip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>\n      </div>\n    </div>\n  </div>\n</section>\n<section id="build-lite" class="film-lite" hidden><div class="wrap grid">\n  <img src="media/scroll-camp/last.jpg" alt="Labour camp for 500 workers, the finished building" loading="lazy">\n  <div>\n    <div class="eyebrow">Watch it build</div>\n    <h2>Labour camp for 500 workers</h2>\n    <p class="lead">Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order.</p>\n    <div class="facts" data-stats></div>\n    <div class="cta"><a class="btn primary" href="#contact">Get a quote</a><button type="button" class="btn" data-watch><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Watch it build</button></div>\n    <p class="note" data-net hidden>The build film is a 12 MB download, so it only loads when you ask for it.</p>\n  </div>\n</div></section>'
+TICKER = '<div class="ticker" aria-hidden="true"><div class="ticker-in">\n  <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>\n  <span>PEB buildings</span><span>Labour camps</span><span>Site offices</span><span>Tensile canopies</span><span>Warehouses</span><span>Factories</span><span>Porta cabins</span><span>Sports courts</span><span>Steel structures</span>\n</div></div>'
+
+
+def scroll_section(key):
+    if not key:
+        return ""
+    f = SCROLLS[key]
+    t = SCROLL_TPL[:SCROLL_TPL.index('<section id="build-lite"')].rstrip("\n")  # the card is pick_card() in the work list
+    t = t.replace('id="build" class="film"', 'id="build" class="film" hidden')
+    t = t.replace('data-base="media/scroll-camp"', f'data-base="{f["base"]}"').replace('data-after="#work"', 'data-after="#about"')
+    t = t.replace('href="#work"', 'href="#about"').replace("Skip the film and go to our work", "Skip the film")
+    t = t.replace('src="media/scroll-camp/last.jpg"', f'src="{f["base"]}/last.jpg"')
+    t = t.replace("Labour camp for 500 workers", html.escape(f["title"]))
+    t = t.replace("Two mirrored G+1 blocks, built part by part.", html.escape(f["intro"]))
+    t = t.replace("Two mirrored G+1 blocks, 44 rooms and three toilet blocks, shown going up in the real erection order, straight from the drawings.", html.escape(f["lead"]))
+    t = t.replace('aria-label="Labour camp: watch it build"', f'aria-label="{html.escape(f["title"])}: watch it build"')
+    return t + "\n"
+
+
+def pick_card(key):
+    f = SCROLLS[key]
+    v = FILMS[f["film"]]  # the project's short film plays in the card; the scroll film opens below on request
+    t = html.escape(f["title"])
+    return (f'<div class="card pick" data-for="build"><div class="player" data-hls="{v["hls"]}"><video preload="none" playsinline '
+            f'poster="{v["poster"]}"></video><button type="button" class="playbtn" aria-label="Play: {t}">{PLAY}</button></div>'
+            f'<div class="t"><span class="client">{html.escape(f["client"])}</span>'
+            f'<span class="tag">{html.escape(f["tag"])}</span><b>{t}</b><span>{html.escape(f["line"])}</span>'
+            f'<button type="button" class="btn pick-go" data-watch>{PLAY} <span>Watch it build as you scroll</span></button>'
+            f'<p class="note" data-net hidden>Your connection looks slow, so the film waits for your tap.</p></div></div>')
+
+
+def scroll_ld(key):
+    f = SCROLLS[key]
+    return {"@type": "VideoObject", "name": f["name"], "description": f["lead"], "thumbnailUrl": SITE + f["base"] + "/last.jpg",
+            "uploadDate": "2026-12-16", "duration": f["dur"], "contentUrl": SITE + f["base"] + "/build-720.mp4"}
 
 
 def footer_nav():
@@ -332,16 +405,16 @@ def page(p):
                     {"@type": "ListItem", "position": 2, "name": p["nav"], "item": url},
                 ],
             },
-        ] + [video_ld(k) for k in p["films"]],
+        ] + [video_ld(k) for k in p["films"]] + ([scroll_ld(p["scroll"])] if p.get("scroll") else []),
     }
     films = ""
-    if p["films"]:
-        cls = "work one" if len(p["films"]) == 1 else "work"
-        films = (f'<section id="work"><div class="wrap"><div class="eyebrow">Our work</div><h2>A film we have made</h2>'
-                 f'<p class="sub">Short previews. Tap play.</p><div class="{cls}">'
-                 + "".join(card(k) for k in p["films"]) + "</div></div></section>")
-        if len(p["films"]) > 1:
-            films = films.replace("<h2>A film we have made</h2>", "<h2>Films we have made</h2>")
+    items = ([pick_card(p["scroll"])] if p.get("scroll") else []) + [card(k) for k in p["films"]]
+    if items:
+        cls = {1: "work one", 2: "work"}.get(len(items), "work three")
+        sub = ("Tap play for the short film, or watch the whole build as you scroll, part by part; nothing loads until you tap."
+               if p.get("scroll") else "Short previews. Tap play.")
+        films = (f'<section id="work"><div class="wrap"><div class="eyebrow">Our work</div><h2>{"Our project" if len(items) == 1 else "Clients and projects"}</h2>'
+                 f'<p class="sub">{sub}</p><div class="{cls}">' + "".join(items) + "</div></div></section>")
     offer = p.get("offer", INR_OFFER + " Send one drawing for a fixed quote within 12 hours.")
     faq = "".join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in p["faq"])
     related = "".join(f'<a href="/{s}/">{html.escape(BY_SLUG[s]["nav"])}</a>' for s in p["related"])
@@ -363,6 +436,7 @@ def page(p):
 <link rel="preload" href="/media/fonts/sg-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d6cdf'/%3E%3Cpath d='M7 24 16 8l9 16' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/motion.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -373,19 +447,20 @@ def page(p):
 </div></header>
 
 <div class="wrap crumbs"><a href="/">AerOS 3D Works</a> › {html.escape(p["nav"])}</div>
-<div class="hero svc-hero"><div class="wrap">
+<div class="hero svc-hero"><img class="svc-bg" src="{(SCROLLS[p["scroll"]]["base"] + "/first.jpg") if p.get("scroll") else (FILMS[p["films"][0]]["poster"] if p["films"] else "/media/scroll-office/first.jpg")}" alt="" aria-hidden="true"><div class="wrap">
   <div class="eyebrow">{html.escape(p["eyebrow"])}</div>
   <h1>{html.escape(p["h1"])}</h1>
   <p class="lead">{html.escape(p["lead"])}</p>
   <div class="facts">
     <div class="fact"><b>12 hours</b><span>to your quote</span></div>
-    <div class="fact"><b>5-7 days</b><span>working days to your film</span></div>
-    <div class="fact"><b>7 revisions</b><span>included in every film</span></div>
+{"" if p.get("no_days") else '    <div class="fact"><b>5-7 days</b><span>working days to your film</span></div>\n'}    <div class="fact"><b>7 revisions</b><span>included in every film</span></div>
   </div>
   <div class="cta"><a class="btn wa-btn big" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener">Get a quote on WhatsApp</a><a class="btn" href="tel:+919322256021">Call {PHONE}</a></div>
 </div></div>
 
-{films}
+{TICKER}
+
+{films}{scroll_section(p.get("scroll"))}
 
 <section id="about"><div class="wrap prose">
 {p["body"].strip()}
@@ -415,6 +490,7 @@ def page(p):
 <footer><div class="wrap">{footer_nav()}© 2026 AerOS 3D Works, Mumbai · <a href="/">aeros.site</a></div></footer>
 <a class="wa" href="{html.escape(wa_link(msg))}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{WA_ICON}</a>
 <script src="/site.js"></script>
+<script src="/assets/motion.js"></script>
 </body>
 </html>
 """

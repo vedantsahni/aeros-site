@@ -1,0 +1,142 @@
+/* aeros.site motion layer (16 Dec proposal). Pure decoration on top of site.css: every moving part sits inside
+   prefers-reduced-motion: no-preference, so a visitor who asks for less motion gets the still page. Driven by assets/motion.js. */
+
+/* reading progress: a thin blue line along the top edge */
+.sprog { position: fixed; left: 0; top: 0; z-index: 60; width: 100%; height: 3px; pointer-events: none; transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); background: linear-gradient(90deg, #2d6cdf, #7fb0ff); box-shadow: 0 0 12px rgba(77,139,255,.6); }
+
+/* two film cards side by side (the first card spans the row only when there are three) */
+.work > .card:first-child:nth-last-child(2), .work > .card:first-child:nth-last-child(2) ~ .card { grid-column: auto; }
+
+/* hero: the opening blueprint of the build film behind the headline */
+.hero-full .hero-bg { opacity: .55; }
+.hero-cue.pill { width: auto; height: auto; padding: 9px 16px 9px 18px; border-radius: 99px; gap: 8px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; background: rgba(14,16,19,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; }
+.hero-cue.pill svg { width: 18px; height: 18px; }
+
+/* the mouse light: a soft blue glow that follows the pointer over cards and tiles */
+.glow { position: relative; isolation: isolate; }
+.glow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .35s; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(77,139,255,.16), transparent 62%); }
+.glow:hover::after { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: slow drift of the blueprint, a moving light, a shine across the blue words */
+  .hero-full .hero-bg { animation: heroDrift 26s ease-in-out infinite alternate; }
+  @keyframes heroDrift { from { transform: scale(1.14) translate(-1.5%, 1%); } to { transform: scale(1.03) translate(1%, -1%); } }
+  .hero-full::after { content: ""; position: absolute; z-index: 1; width: 720px; height: 720px; right: -160px; top: -200px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(77,139,255,.30), transparent 66%); animation: orb 13s ease-in-out infinite alternate; }
+  @keyframes orb { to { transform: translate(-180px, 140px) scale(1.18); } }
+  .hero-full h1 em { background-size: 220% 100%; animation: shine 7s linear infinite; }
+  @keyframes shine { to { background-position: -220% 0; } }
+  .hero-in { transform: translateY(calc(var(--hy, 0) * -60px)); opacity: calc(1 - var(--hy, 0) * .9); will-change: transform, opacity; }
+  .svc-hero { position: relative; overflow: hidden; }
+  .svc-hero::before { content: ""; position: absolute; z-index: -1; width: 620px; height: 620px; right: -140px; top: -260px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(77,139,255,.22), transparent 66%); animation: orb 13s ease-in-out infinite alternate; }
+
+  /* buttons: a light sweeps across the main buttons now and then */
+  .btn.wa-btn, .btn.primary { position: relative; overflow: hidden; }
+  .btn.wa-btn::after, .btn.primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; pointer-events: none; transform: skewX(-20deg); background: linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); animation: sweep 5s ease-in-out infinite; }
+  @keyframes sweep { 0%, 68% { left: -70%; } 100% { left: 135%; } }
+
+  /* the floating WhatsApp button sends out a soft ring */
+  .wa::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(37,211,102,.55); animation: ring 2.8s ease-out infinite; }
+  @keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.65); opacity: 0; } }
+
+  /* section labels: the short line in front of the label draws in */
+  .js section > .wrap > .eyebrow.rv::before { width: 0; transition: width .7s cubic-bezier(.16,1,.3,1) calc(var(--d, 0s) + .25s); }
+  .js section > .wrap > .eyebrow.rv.in::before { width: 26px; }
+
+  /* other ways in: from the left, and growing from a little smaller */
+  .js .rv.rv-l { transform: translateX(-22px); }
+  .js .rv.rv-s { transform: translateY(18px) scale(.96); }
+  .js .rv.in.rv-l, .js .rv.in.rv-s { transform: none; }
+
+  /* film cards: the poster eases closer under the pointer (before the film starts) */
+  .card .player:not([data-mode]) video { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .card:hover .player:not([data-mode]) video { transform: scale(1.045); }
+  .card .player { overflow: hidden; }
+  .playbtn { animation: pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(45,108,223,.18); } }
+
+  /* "what we make" tiles: the icon draws itself in */
+  .js .tile.rv .ico svg path { stroke-dasharray: 140; stroke-dashoffset: 140; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1) calc(var(--d, 0s) + .3s); }
+  .js .tile.rv.in .ico svg path { stroke-dashoffset: 0; }
+  .tile .ico { transition: transform .35s cubic-bezier(.16,1,.3,1), background .35s; }
+  .tile:hover .ico { transform: translateY(-3px) rotate(-6deg); background: rgba(45,108,223,.26); }
+
+  /* three steps: a line joins them as you scroll down to them */
+  .steps { position: relative; }
+  .steps::before { content: ""; position: absolute; left: 4%; right: 4%; top: 37px; height: 2px; z-index: 0; transform-origin: 0 50%; transform: scaleX(var(--draw, 0)); background: linear-gradient(90deg, #2d6cdf, #7fb0ff); box-shadow: 0 0 10px rgba(77,139,255,.6); }
+  .steps .step { position: relative; z-index: 1; }
+  .step::before { transition: background .4s, box-shadow .4s, color .4s; }
+  .step.lit::before { background: var(--blue); color: #fff; box-shadow: 0 0 0 6px rgba(45,108,223,.2); }
+
+  /* offer: the old price gets struck through, the new one counts up */
+  .offer .price .was b { text-decoration: none; position: relative; display: table; }
+  .offer .price .was b::after { content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 2px; background: #ff6b6b; transform-origin: 0 50%; transform: scaleX(0); transition: transform .6s cubic-bezier(.65,0,.35,1) .9s; }
+  .offer.rv.in .price .was b::after, .offer:not(.rv) .price .was b::after { transform: scaleX(1); }
+  .offer::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(127,176,255,.10) 50%, transparent 70%) 0 0 / 250% 100%; animation: offerSheen 7s ease-in-out infinite; }
+  @keyframes offerSheen { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+  /* fact tiles: a light lift under the pointer */
+  .fact { transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s; }
+  .fact:hover { transform: translateY(-3px); border-color: #3a4f75; }
+
+  /* service page text: list ticks pop in */
+  .prose li::marker { color: var(--blue2); }
+}
+
+/* ticker on the service pages (the home page has its own under the hero) */
+.svc-ticker { margin-top: 8px; }
+
+@media (max-width: 900px) { .steps::before { display: none; } }
+
+/* scroll film on an upright phone: the picture fills the top two thirds (sides cropped), the chapter text sits
+   below it on a fade instead of under a thin 16:9 strip with empty black space */
+@media (max-width: 767px) and (orientation: portrait) {
+  .fv, .film-load { top: 0; height: 66%; aspect-ratio: auto; }
+  .film.open .film-shade { display: block; opacity: 1; background: linear-gradient(to bottom, rgba(14,16,19,.35), transparent 16%, transparent 44%, rgba(14,16,19,.92) 62%, #0e1013 72%); }
+  .film-text { top: auto; bottom: 0; padding-bottom: 26px; }
+  .film-hint { top: 33%; }
+  .film-block h3 { font-size: 28px; }
+}
+
+/* service pages: the film's opening picture behind the right side of the headline, fading into the page */
+.svc-hero { position: relative; overflow: hidden; isolation: isolate; }
+.svc-hero > .wrap { position: relative; }
+.svc-bg { position: absolute; z-index: -1; top: 0; right: 0; width: 60%; height: 100%; object-fit: cover; opacity: .42; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 78%); mask-image: linear-gradient(90deg, transparent 22%, #000 78%); }
+@media (max-width: 767px) { .svc-bg { width: 100%; opacity: .22; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .svc-bg { animation: heroDrift 26s ease-in-out infinite alternate; }
+}
+
+/* 16 Dec evening: build films are optional — a project card with a picture and Watch it build; clients named (Tata, VSL) or under NDA */
+.work.three { grid-template-columns: repeat(3, 1fr); }
+.work.three > .card:first-child { grid-column: auto; }
+@media (max-width: 1000px) { .work.three { grid-template-columns: 1fr 1fr; } .work.three > .card:first-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .work.three { grid-template-columns: 1fr; } }
+.card .t .client { display: block; margin: 0 0 8px; font: 600 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .6px; text-transform: uppercase; color: #e8edf5; }
+.pick-pic { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.pick-pic img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.pick-play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; border: 1px solid var(--line); background: rgba(36,40,46,.88); color: var(--text); display: grid; place-items: center; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.pick-play svg { width: 24px; height: 24px; margin-left: 4px; }
+.pick-pic:hover .pick-play, .pick-pic:focus-visible .pick-play { border-color: var(--blue2); box-shadow: 0 0 0 4px rgba(45,108,223,.35); transform: scale(1.06); }
+.pick-pic:focus-visible { outline: none; }
+.pick-badge { position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: rgba(14,16,19,.78); border: 1px solid var(--line); font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--text); }
+.pick .t { display: flex; flex-direction: column; }
+.pick .pick-go { margin-top: 14px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
+.pick.on .pick-go { border-color: var(--blue2); }
+.pick .note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+section.film[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .pick-pic img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .card.pick:hover .pick-pic img { transform: scale(1.045); }
+  .pick-play { animation: pulse 2.6s ease-in-out infinite; }
+}
+.pick .t .tag, .pick .t .client { align-self: flex-start; }
+.pick .pick-go { white-space: nowrap; } .pick .pick-go svg { width: 16px; height: 16px; flex: none; margin: 0; }
+
+/* four projects: the latest film leads full width, the other three beneath it */
+.work.four { grid-template-columns: repeat(3, 1fr); }
+.work.four > .card:first-child { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .work.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .work.four { grid-template-columns: 1fr; } }
+.new-badge { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 7px 12px; border-radius: 999px; background: var(--blue, #2d6cdf); color: #fff; font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1.2px; text-transform: uppercase; box-shadow: 0 6px 20px rgba(45,108,223,.45); pointer-events: none; }
+.player[data-mode] .new-badge { display: none; }

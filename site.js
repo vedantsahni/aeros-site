@@ -45,7 +45,7 @@
 
   /* ---------- hero film: start it even where autoplay is held back (Low Power Mode, in-app browsers) ---------- */
   (function hero() {
-    var v = $(".hero-bg"); if (!v) return;
+    var v = $(".hero-bg"); if (!v || !v.play) return; // a still picture needs no starting
     v.muted = true;
     var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     go();
@@ -198,16 +198,19 @@
   })();
 
   /* ---------- watch it build: the page's scroll drives the film ---------- */
-  (function film() {
-    var sec = $("#build");
-    var liteSec = $("#build-lite");
+  // every <section class="film"> on the page is one player; it stays shut (a picture and a Watch button, its
+  // [data-for] card or #build-lite) until the visitor asks for it
+  function film(sec, liteSec) {
     if (!sec || sec.hasAttribute("data-off")) return; // switched off: remove hidden + data-off on #build to turn it on
-    var BASE = "media/scroll";
-    var SLOW = 3; // scroll distance per frame, x the manifest's pxPerFrame
+    // per page: data-base (film folder), data-lo / data-hi (phone / sharp file in it), data-slow, data-after (Skip target)
+    var BASE = sec.dataset.base || "media/scroll";
+    var FILES = { 540: sec.dataset.lo || "video/film-540.mp4", 1080: sec.dataset.hi || "video/film-1080.mp4" };
+    var AFTER = sec.dataset.after || "#work";
+    var SLOW = parseFloat(sec.dataset.slow) || 3; // scroll distance per frame, x the manifest's pxPerFrame
     var HOLD = 1.3; // screens the stage stays pinned after the last frame, while the info fades in over the finished building
     var PLAY_FPS = 30; // Play: the page scrolls itself at the film's own pace
-    var wrap = $("#filmWrap");
-    var stage = $("#filmStage");
+    var wrap = $(".film-wrap", sec);
+    var stage = $(".film-stage", sec);
     var lo = $(".fv.lo", stage);
     var hi = $(".fv.hi", stage);
     var el = {
@@ -233,7 +236,7 @@
     /* data */
     var getJson = function (u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
     Promise.all([getJson(BASE + "/manifest.json"), getJson(BASE + "/scroll.json"), getJson(BASE + "/video.json")]).then(function (a) {
-      if (!a[0] || !a[0].n) { if (!lite) setLite("fail"); return; }
+      if (!a[0] || !a[0].n) { setLite("fail"); return; }
       m = a[0];
       if (a[1] && Array.isArray(a[1].w)) sw = a[1].w;
       if (a[2] && Array.isArray(a[2].vf) && a[2].fps > 0) vmap = a[2];
@@ -258,7 +261,7 @@
 
     function fillStats() {
       var st = Array.isArray(m.stats) ? m.stats : [];
-      $$("[data-stats]").forEach(function (box) {
+      $$("[data-stats]", sec).concat(liteSec ? $$("[data-stats]", liteSec) : []).forEach(function (box) {
         box.textContent = "";
         st.forEach(function (s) {
           var d = document.createElement("div"); d.className = "fact";
@@ -298,22 +301,29 @@
       sec.hidden = true;
       if (!liteSec) return;
       liteSec.hidden = false;
-      $("[data-watch]", liteSec).hidden = kind === "fail";
-      $("[data-net]", liteSec).hidden = kind !== "net";
+      if (pick) liteSec.classList.remove("on");
+      $$("[data-watch]", liteSec).forEach(function (b) { b.hidden = kind === "fail"; });
+      var net = $("[data-net]", liteSec);
+      if (net) net.hidden = kind !== "net";
     }
-    if (liteSec) $("[data-watch]", liteSec).addEventListener("click", function () {
-      lite = null;
-      liteSec.hidden = true;
-      sec.hidden = false;
-      go = false;
-      start();
-      sec.scrollIntoView({ behavior: "instant", block: "start" });
+    var pick = !!liteSec && liteSec.classList.contains("pick"); // a card in a list: it stays in place once the film opens
+    if (liteSec) $$("[data-watch]", liteSec).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".player video").forEach(function (v) { if (!v.paused) v.pause(); }); // a short film playing in a card stops
+        if (lite) {
+          lite = null;
+          if (pick) { liteSec.classList.add("on"); var t = $(".pick-go span", liteSec); if (t) t.textContent = "Back to the film"; } else liteSec.hidden = true;
+          sec.hidden = false;
+          go = false;
+          start();
+        }
+        sec.scrollIntoView({ behavior: "instant", block: "start" });
+      });
     });
 
+    // the film is optional: it loads only when the visitor taps Watch it build
     var c0 = navigator.connection;
-    if (c0 && (c0.saveData || /2g|3g/.test(c0.effectiveType || ""))) setLite("net");
-    else if (reduced) setLite("calm");
-    else start();
+    setLite(c0 && (c0.saveData || /2g|3g/.test(c0.effectiveType || "")) ? "net" : reduced ? "calm" : "ask");
 
     /* the 960 x 540 film streams first so the film can start soon; the whole film then loads behind it */
     function start() {
@@ -328,7 +338,7 @@
         if (d && b.length) showLoaded(Math.min(1, b.end(b.length - 1) / Math.min(d, 4)));
       };
       lo.addEventListener("progress", p);
-      lo.src = BASE + "/video/film-540.mp4";
+      lo.src = BASE + "/" + FILES[540];
       once(lo, "loadeddata").then(function () {
         lo.removeEventListener("progress", p);
         if (lite) return;
@@ -361,7 +371,7 @@
     // fetched whole into a blob, so every seek is instant. A hidden tab pauses the download and resumes from the same
     // byte (a Range request) when it is back.
     function pull(px, signal) {
-      var url = BASE + "/video/film-" + px + ".mp4";
+      var url = BASE + "/" + FILES[px];
       var parts = [], got = 0;
       var shown = function () {
         return new Promise(function (res, rej) {
@@ -451,7 +461,7 @@
     /* the tall scroll section is laid out once the film can be scrolled; while it loads the film is one screen */
     function maybeOpen() {
       if (open || !ready || !m || lite) return;
-      var d = $("#work");
+      var d = $(AFTER);
       var y0 = d.getBoundingClientRect().top;
       var keep = y0 <= navTop() + 1 ? y0 : null; // the visitor already scrolled past: keep what they read where it is
       open = true;
@@ -557,10 +567,11 @@
 
     // a phone held sideways: the header slides away while the film fills the screen (CSS does it under this flag)
     var root = document.documentElement;
+    var flagged = false; // two films on a page: each clears only the flag it set
     function fullFlag() {
       var r = wrap.getBoundingClientRect();
-      if (open && r.top <= 1 && r.bottom > innerHeight * 0.5) root.setAttribute("data-film-full", "");
-      else root.removeAttribute("data-film-full");
+      if (open && !sec.hidden && r.top <= 1 && r.bottom > innerHeight * 0.5) { root.setAttribute("data-film-full", ""); flagged = true; }
+      else if (flagged) { root.removeAttribute("data-film-full"); flagged = false; }
     }
     window.addEventListener("scroll", fullFlag, { passive: true });
     window.addEventListener("resize", fullFlag);
@@ -672,12 +683,13 @@
       b.addEventListener("click", function (e) {
         e.preventDefault();
         stopPlay();
-        var w = $("#work");
+        var w = $(AFTER);
         w.scrollIntoView({ behavior: "instant", block: "start" });
         w.setAttribute("tabindex", "-1");
         w.focus({ preventScroll: true });
       });
     });
     render();
-  })();
+  }
+  $$("section.film").forEach(function (s) { film(s, $('[data-for="' + s.id + '"]') || $("#build-lite")); });
 })();

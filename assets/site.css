@@ -368,3 +368,17 @@
   .related { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 8px; }
   footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
   footer nav a { margin-left: 0; font-size: 13px; }
+
+  /* 16 Dec proposal: patterns from the studios that win clients (RATING.md section 5) */
+  .hero-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: .5; }
+  .hero-full::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(14,16,19,.94) 0%, rgba(14,16,19,.72) 45%, rgba(14,16,19,.35) 100%), linear-gradient(0deg, rgba(14,16,19,.9) 0%, rgba(14,16,19,0) 30%); pointer-events: none; }
+  .hero-cap { position: absolute; right: 22px; bottom: 18px; z-index: 2; font: 12px/1.4 "JetBrains Mono", ui-monospace, monospace; color: rgba(238,240,243,.75); background: rgba(14,16,19,.6); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 6px 10px; }
+  .card .tag { display: inline-block; font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--blue2); border: 1px solid rgba(77,139,255,.35); border-radius: 6px; padding: 5px 7px; margin-bottom: 9px; }
+  .card .like { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 12px; border-radius: 10px; background: rgba(37,211,102,.1); border: 1px solid rgba(37,211,102,.35); color: #8ff0b4; font-weight: 600; font-size: 14px; }
+  .card .like:hover { background: rgba(37,211,102,.18); }
+  .send-list { list-style: none; margin: 14px 0 0; display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+  .send-list li::before { content: "✓"; color: var(--blue2); margin-right: 8px; }
+  .crumbs a, .related a { display: inline-flex; align-items: center; min-height: 44px; }
+  .related { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  @media (max-width: 720px) { .hero-cap { position: relative; right: auto; bottom: auto; display: inline-block; margin: 16px 22px 0; font-size: 11px; } .hero-loop { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .hero-loop { display: none; } }
